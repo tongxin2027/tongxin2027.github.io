@@ -81,7 +81,7 @@ Notes: the current folder is about 70 MB because it includes the source videos a
 - Home artwork: click the large artifact to open the **original artwork** images used in that field
 - Player: click the sheet image to open the **original artwork** images used on that sheet; click the thumbnails to browse all source works
 - Video modal: plays the source video; `SOURCE FILE ↗` opens the original file
-- Resume: the home `查看简历` button sits immediately to the right of `进入档案`; it opens the resume viewer with three versions (角色建模 / 灯光渲染 / 实时交互) and an `OPEN PDF ↗` link. The player top bar also has a `查看简历` entry; video buttons use `视频` / `查看视频`.
+- Resume: the home `查看简历` button sits immediately to the right of `进入档案`; it opens the resume viewer with four versions (角色建模 / 灯光渲染 / 实时交互 / 美术) and an `OPEN PDF ↗` link. The player top bar also has a `查看简历` entry; video buttons use `视频` / `查看视频`.
 - Motion intro: on a normal home load, a two-act sequence runs after the loader — Act 1 opens on a white screen, then the full-bleed **TLP-03 / 第三月相** key visual, right-side info cards and TLP-03 title fade in; text and info cards fade directly, without rising or tilted motion; Act 2 is the dark orbit / moon-eye / star flare / ripple / TONGXIN. Reference: the WeChat opening clip supplied in Dec 2026. `SKIP INTRO ↵` or Esc skips it; add `?intro=0` to skip automatically
 - Player: `←` / `→`, `PageUp` / `PageDown`, `Home` / `End` — page navigation
 - Mouse wheel / trackpad — page navigation
@@ -109,7 +109,7 @@ Notes: the current folder is about 70 MB because it includes the source videos a
 - `assets/slides/01.webp` … `17.webp` — exact renders of the 17 current PPT pages (1920 × 1081)
 - `assets/home/` — 4:5 home hero panels, eye curves, seven moon phases
 - `assets/originals/` — original artwork images extracted from the 17-page PPT, used by the gallery (page 1–17; excludes signatures/barcodes)
-- `assets/resume/` — the three rewritten one-page resumes, as both PNG previews and PDFs (角色建模 / 灯光渲染 / 实时交互)
+- `assets/resume/` — the four rewritten one-page resumes, as both PNG previews and PDFs (角色建模 / 灯光渲染 / 实时交互 / 美术)
 - `assets/textures/` — topographic, halftone and concentric field textures
 - `assets/video/source/` — the three original source videos (reel 1080p / moon 4K / cluster 1080p); the video modal plays these and exposes a `SOURCE FILE ↗` link
 - `.nojekyll` — included so GitHub Pages serves the folder as pure static files

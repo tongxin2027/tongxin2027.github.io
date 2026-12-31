@@ -88,9 +88,10 @@
   };
 
   const RESUMES = {
-    character: { preview: "assets/resume/resume-character.png", pdf: "assets/resume/resume-character.pdf" },
-    lighting: { preview: "assets/resume/resume-lighting.png", pdf: "assets/resume/resume-lighting.pdf" },
-    interactive: { preview: "assets/resume/resume-interactive.png", pdf: "assets/resume/resume-interactive.pdf" }
+    character: { preview: "assets/resume/resume-character.png?v=20261231", pdf: "assets/resume/resume-character.pdf?v=20261231" },
+    lighting: { preview: "assets/resume/resume-lighting.png?v=20261231", pdf: "assets/resume/resume-lighting.pdf?v=20261231" },
+    interactive: { preview: "assets/resume/resume-interactive.png?v=20261231", pdf: "assets/resume/resume-interactive.pdf?v=20261231" },
+    art: { preview: "assets/resume/resume-art.png?v=20261231", pdf: "assets/resume/resume-art.pdf?v=20261231" }
   };
 
   const VIDEOS = {
@@ -632,7 +633,7 @@
   }
 
   function buttonLabel(tab) {
-    const labels = { character: "角色建模", lighting: "灯光渲染", interactive: "实时交互" };
+    const labels = { character: "角色建模", lighting: "灯光渲染", interactive: "实时交互", art: "美术" };
     return labels[tab] || "简历";
   }
 
