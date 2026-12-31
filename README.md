@@ -82,7 +82,7 @@ Notes: the current folder is about 70 MB because it includes the source videos a
 - Player: click the sheet image to open the **original artwork** images used on that sheet; click the thumbnails to browse all source works
 - Video modal: plays the source video; `SOURCE FILE ↗` opens the original file
 - Resume: `RESUME` opens the resume viewer with three versions (角色建模 / 灯光渲染 / 实时交互) and an `OPEN PDF ↗` link
-- Motion intro: on a normal home load, a two-act sequence runs after the loader — Act 1 uses the full-bleed **TLP-03 / 第三月相** key visual with light, HUD cards and the TLP-03 title; Act 2 is the dark orbit / moon-eye / star flare / ripple / TONGXIN. Reference: the two WeChat opening clips supplied in Dec 2026. `SKIP INTRO ↵` or Esc skips it; add `?intro=0` to skip automatically
+- Motion intro: on a normal home load, a two-act sequence runs after the loader — Act 1 opens on a white screen, then geometry / grid lines wipe in from right to left, followed by the full-bleed **TLP-03 / 第三月相** key visual, HUD cards and title without any tilted entry; Act 2 is the dark orbit / moon-eye / star flare / ripple / TONGXIN. Reference: the WeChat opening clip supplied in Dec 2026. `SKIP INTRO ↵` or Esc skips it; add `?intro=0` to skip automatically
 - Player: `←` / `→`, `PageUp` / `PageDown`, `Home` / `End` — page navigation
 - Mouse wheel / trackpad — page navigation
 - Swipe left/right — page navigation on touch
