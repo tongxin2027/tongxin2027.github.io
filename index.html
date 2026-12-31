@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>童欣 TONGXIN — Visual Archive 2027</title>
+  <meta name="description" content="童欣 2027 实习作品集 · 三维建模、渲染与数字绘画。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Crect x='8' y='8' width='48' height='48' fill='%231b2bff'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Consolas,monospace' font-weight='700' font-size='24' fill='white'%3E03%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-view="home">
+
+  <div class="intro" id="intro" hidden>
+    <div class="intro-backdrop" aria-hidden="true">
+      <div class="intro-grid"></div>
+      <div class="intro-rings">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="intro-aperture"></div>
+    </div>
+
+    <div class="intro-light" id="introLight" aria-hidden="true">
+      <div class="intro-light-flash"></div>
+      <div class="intro-light-glow"></div>
+      <div class="intro-light-grid"></div>
+      <div class="intro-light-architecture"><span></span><span></span><span></span></div>
+      <div class="intro-light-hero"><img src="assets/home/sculpt.jpg" alt=""></div>
+      <div class="intro-light-sparkles">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="intro-light-copy">
+        <p class="intro-light-kicker">FIELD 01 / SCULPT</p>
+        <h2 class="intro-light-title">SCULPT</h2>
+        <p class="intro-light-meta">ZBRUSH / 15.475 MP / 06 SUBTOOLS</p>
+      </div>
+      <div class="intro-light-hud intro-light-hud--a"><i></i><span>ZBRUSH</span><strong>HIGH POLY</strong></div>
+      <div class="intro-light-hud intro-light-hud--b"><i></i><span>MESH</span><strong>06 SUBTOOLS</strong></div>
+      <div class="intro-light-hud intro-light-hud--c"><i></i><span>DETAIL</span><strong>15.475 MP</strong></div>
+    </div>
+
+    <div class="intro-stars" aria-hidden="true"></div>
+    <div class="intro-flare" aria-hidden="true"></div>
+    <div class="intro-ripple" aria-hidden="true"></div>
+    <div class="intro-cut" aria-hidden="true"></div>
+
+    <header class="intro-top">
+      <span class="intro-brand"><span class="brand-mark">03</span><strong>童欣 <em>TONGXIN</em></strong></span>
+      <span class="intro-top-meta">MOTION INTRO / VISUAL ARCHIVE 2027</span>
+    </header>
+    <div class="intro-main">
+      <div class="intro-copy">
+        <p class="intro-kicker">TONGXIN / VISUAL ARCHIVE</p>
+        <h2 class="intro-word" id="introWord">SCULPT</h2>
+        <p class="intro-sub" id="introSub">FIELD 01 / SCULPT</p>
+      </div>
+      <div class="intro-eye" aria-hidden="true">
+        <span class="intro-eye__moon"><img id="introMoon" src="assets/home/moon-phase-04.png" alt=""></span>
+        <span class="intro-eye__pupil"></span>
+        <img class="intro-eye__lines" src="assets/home/eye-lines.png" alt="">
+      </div>
+    </div>
+    <footer class="intro-bottom">
+      <span>OBSERVATION / STAIN / DIVISION / RECURRENCE</span>
+      <span>17 SHEETS / 03 FIELDS / 03 VIDEOS</span>
+    </footer>
+    <button class="intro-skip" id="introSkip" type="button">SKIP INTRO ↵</button>
+  </div>
+
+  <!-- =========================================================
+       HOME / FIELD TERMINAL
+  ========================================================== -->
+  <section class="home" id="home" data-field="sculpt" aria-label="作品集首页">
+    <div class="home-fields" aria-hidden="true">
+      <div class="field field--topo"></div>
+      <div class="field field--halftone"></div>
+      <div class="field field--concentric"></div>
+    </div>
+    <div class="home-grid" aria-hidden="true"></div>
+    <div class="home-scan" aria-hidden="true"></div>
+
+    <header class="home-top">
+      <button class="brand home-brand" id="homeBrand" aria-label="童欣 TONGXIN 首页">
+        <span class="brand-mark">03</span>
+        <span class="brand-text">
+          <strong>童欣 <em>TONGXIN</em></strong>
+          <small>VISUAL ARCHIVE / 2027</small>
+        </span>
+      </button>
+
+      <nav class="home-nav" aria-label="主导航">
+        <a href="#p03" data-enter="2">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 14 4.8v6.4L8 14.4 2 11.2V4.8L8 1.6Z"/><path d="M2 4.8 8 8l6-3.2M8 8v6.4"/></svg>
+          SCULPT
+        </a>
+        <a href="#p09" data-enter="8">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13c2.2-.9 3.4-2 4.4-4L12.7 3.5l.8.8-5.3 5.3c-1.9 1-3 2.2-4.1 4.2Z"/><path d="m11.7 2.4 1.9 1.9"/></svg>
+          ILLUSTRATION
+        </a>
+        <a href="#p12" data-enter="11">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.3"/><path d="M1.7 8c2.4-2.8 4.5-2.8 6.3 0s3.9 2.8 6.3 0"/></svg>
+          VISUAL &amp; RENDER
+        </a>
+        <a href="#p01" data-enter="0">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>
+          ARCHIVE
+        </a>
+        <a href="#p17" data-enter="16">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.3" width="12.4" height="9.4"/><path d="m2.2 4 5.8 4.6L13.8 4"/></svg>
+          CONTACT
+        </a>
+      </nav>
+
+      <div class="home-actions">
+        <span class="home-status"><i></i> ONLINE</span>
+        <span class="home-clock" id="homeClock">--:--</span>
+        <button class="home-resume" id="homeResumeBtn" aria-label="查看简历">RESUME</button>
+        <button class="home-reel" data-video="reel" aria-label="播放作品集演示视频"><span>▶</span> REEL 2'14"</button>
+      </div>
+    </header>
+
+    <div class="home-main">
+      <div class="home-copy">
+        <p class="home-kicker"><span>03</span> TONGXIN / VISUAL ARCHIVE / 2027</p>
+        <h1 class="home-title">
+          <span class="home-cn">童欣</span>
+          TONGXIN
+        </h1>
+        <p class="home-role">个人作品集 <span>/</span> 3D MODELING · RENDERING · DIGITAL ILLUSTRATION</p>
+        <p class="home-desc" id="homeDesc">心形高模与骷髅坐像；ZBrush 15.475 MP，6 个分件，从线稿到高模保留同一套比例。</p>
+
+        <div class="home-metrics" id="homeMetrics">
+          <div><strong>15.475</strong><span>MP</span><small>HEART</small></div>
+          <div><strong>06</strong><span>SUBTOOLS</span><small>DYNEMESH</small></div>
+          <div><strong>11.512</strong><span>MIL</span><small>VERTICES</small></div>
+        </div>
+
+        <div class="home-cta-row">
+          <button class="home-enter" id="enterBtn" aria-label="进入作品集档案">
+            <span class="enter-icon">▣</span>
+            <span>进入档案</span>
+            <span class="enter-code" id="enterCode">FIELD 01</span>
+            <span class="enter-arrow">»</span>
+          </button>
+          <button class="home-reel-link" data-video="reel"><span>▶</span> PLAY REEL / 2'14"</button>
+        </div>
+      </div>
+
+      <div class="home-art">
+        <span class="art-index" id="artIndex" aria-hidden="true">01</span>
+        <div class="home-art-glow" aria-hidden="true"></div>
+        <div class="artifact" id="artifact" role="button" tabindex="0" aria-label="查看当前作品领域的主图原图">
+          <div class="artifact-media" id="artifactMedia">
+            <img data-field="sculpt" class="is-active" src="assets/home/sculpt.jpg" alt="心形高模与骷髅坐像" draggable="false">
+            <img data-field="illustration" src="assets/home/illustration.jpg" alt="角色插画系列" draggable="false">
+            <img data-field="visual" src="assets/home/visual.jpg" alt="TLP-03 海报" draggable="false">
+          </div>
+          <div class="artifact-top">
+            <div>
+              <span class="artifact-eyebrow" id="fieldLabel">FIELD 01 / SCULPT</span>
+              <strong id="fieldMetric">15.475 MP / 06 SUBTOOLS</strong>
+            </div>
+            <span class="artifact-cross">+</span>
+          </div>
+          <div class="artifact-copy">
+            <span class="artifact-kicker" id="artifactKicker">SPECIMEN / ZBRUSH</span>
+            <h2 id="artifactTitle">HEART / SKULL</h2>
+            <p id="artifactBody">心形外轮廓、骷髅与坐像。6 个分件，DynaMesh，保留高模细节。</p>
+          </div>
+          <span class="artifact-corner artifact-corner--tl" aria-hidden="true"></span>
+          <span class="artifact-corner artifact-corner--br" aria-hidden="true"></span>
+        </div>
+        <div class="art-note art-note--top">SUBJECT 03 / OBSERVATION</div>
+        <div class="art-note art-note--right">MEDIUM / 3D · 2D · MOTION</div>
+      </div>
+    </div>
+
+    <footer class="home-foot">
+      <div class="field-switch" id="fieldSwitch" role="tablist" aria-label="作品领域">
+        <button class="field-btn is-active" type="button" data-mode="sculpt" role="tab" aria-selected="true">
+          <span class="field-no">01</span><strong>SCULPT</strong><small>高模 / 分件</small>
+        </button>
+        <button class="field-btn" type="button" data-mode="illustration" role="tab" aria-selected="false">
+          <span class="field-no">02</span><strong>ILLUSTRATION</strong><small>人物 / 同人</small>
+        </button>
+        <button class="field-btn" type="button" data-mode="visual" role="tab" aria-selected="false">
+          <span class="field-no">03</span><strong>VISUAL &amp; RENDER</strong><small>第三月相</small>
+        </button>
+      </div>
+      <div class="home-meta">
+        <span>03 FIELDS</span><span>17 SHEETS</span><span id="cursorCoords">X 0000 / Y 0000</span>
+      </div>
+    </footer>
+  </section>
+
+  <div class="moon-eye" id="moonEye" aria-hidden="true">
+    <span class="moon-eye__inner">
+      <span class="moon-eye__moon">
+        <img class="moon-eye__moon-img" data-phase="0" src="assets/home/moon-phase-01.png" alt="" draggable="false">
+        <img class="moon-eye__moon-img" data-phase="1" src="assets/home/moon-phase-02.png" alt="" draggable="false">
+        <img class="moon-eye__moon-img" data-phase="2" src="assets/home/moon-phase-03.png" alt="" draggable="false">
+        <img class="moon-eye__moon-img is-active" data-phase="3" src="assets/home/moon-phase-04.png" alt="" draggable="false">
+        <img class="moon-eye__moon-img" data-phase="4" src="assets/home/moon-phase-05.png" alt="" draggable="false">
+        <img class="moon-eye__moon-img" data-phase="5" src="assets/home/moon-phase-06.png" alt="" draggable="false">
+        <img class="moon-eye__moon-img" data-phase="6" src="assets/home/moon-phase-07.png" alt="" draggable="false">
+      </span>
+      <span class="moon-eye__pupil"></span>
+      <img class="moon-eye__lines" src="assets/home/eye-lines.png" alt="" draggable="false">
+    </span>
+  </div>
+
+  <!-- =========================================================
+       PLAYER / ARCHIVE
+  ========================================================== -->
+  <div class="app" id="app">
+    <header class="topbar">
+      <button class="brand" id="brandBtn" aria-label="回到首页">
+        <span class="brand-mark">03</span>
+        <span class="brand-text">
+          <strong>童欣 <em>TONGXIN</em></strong>
+          <small>VISUAL ARCHIVE / 2027</small>
+        </span>
+      </button>
+
+      <div class="topbar-current" aria-live="polite">
+        <span class="current-no" id="currentNo">01</span>
+        <span class="current-sep">/</span>
+        <span class="current-title" id="currentTitle">COVER</span>
+      </div>
+
+      <nav class="topbar-actions" aria-label="网页操作">
+        <button class="tb-btn tb-btn--home" id="homeBtn" aria-label="回到首页">HOME</button>
+        <button class="tb-btn tb-btn--resume" id="resumeBtn" aria-label="查看简历">RESUME</button>
+        <button class="tb-btn tb-btn--primary" id="reelBtn" data-video="reel" aria-label="播放作品集演示视频">
+          <span class="tb-play">▶</span><span class="tb-label">REEL</span><span class="tb-sub">2'14"</span>
+        </button>
+        <button class="tb-btn" id="indexBtn" aria-label="打开全部页面索引">INDEX</button>
+        <a class="tb-btn" href="assets/portfolio.pdf" target="_blank" rel="noopener">PDF</a>
+        <button class="tb-btn tb-full" id="fsBtn" aria-label="全屏">FULL</button>
+      </nav>
+    </header>
+
+    <div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
+
+    <main class="stage-wrap" id="stageWrap" aria-label="作品集页面">
+      <div class="stage" id="stage">
+        <div class="slide-layers" id="layers"></div>
+        <div class="hotspots" id="hotspots">
+          <button class="hotspot hotspot--moon" data-video="moon" aria-label="播放月相带视频">
+            <span class="hotspot-tag"><i>▶</i> 20s / MOON PHASE BELT</span>
+          </button>
+          <button class="hotspot hotspot--cluster" data-video="cluster" aria-label="播放玻璃球视频">
+            <span class="hotspot-tag"><i>▶</i> 2.8s / GLASS CLUSTER</span>
+          </button>
+        </div>
+      </div>
+      <button class="nav-arrow nav-prev" id="prevBtn" aria-label="上一页">←</button>
+      <button class="nav-arrow nav-next" id="nextBtn" aria-label="下一页">→</button>
+    </main>
+
+    <footer class="filmstrip">
+      <div class="strip-controls">
+        <button class="strip-arrow" id="stripPrev" aria-label="上一页">←</button>
+        <button class="strip-arrow" id="stripNext" aria-label="下一页">→</button>
+        <span class="strip-count"><b id="stripCurrent">01</b> / 17</span>
+      </div>
+      <div class="thumbs" id="thumbs" aria-label="页面缩略图"></div>
+    </footer>
+  </div>
+
+  <div class="hint" id="hint">SCROLL / SWIPE / ← →</div>
+
+  <div class="overlay index-overlay" id="indexOverlay" hidden>
+    <div class="overlay-inner">
+      <div class="overlay-head">
+        <div>
+          <p class="eyebrow">TONGXIN / VISUAL ARCHIVE 2027</p>
+          <h2>INDEX <span>/ 17 SHEETS</span></h2>
+        </div>
+        <button class="overlay-close" id="indexClose" aria-label="关闭索引">×</button>
+      </div>
+      <div class="index-grid" id="indexGrid"></div>
+      <div class="index-foot">
+        <button class="index-reel" id="indexReelBtn" data-video="reel"><span>▶</span> PLAY MOTION REEL / 2'14"</button>
+        <span class="index-tip">点击页面跳转 · ESC 关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay video-overlay" id="videoOverlay" hidden>
+    <div class="video-card" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+      <div class="video-head">
+        <div>
+          <p class="eyebrow" id="videoEyebrow">MOTION / BLENDER</p>
+          <h2 id="videoTitle">MOON PHASE BELT</h2>
+          <p class="video-sub" id="videoSub"></p>
+        </div>
+        <button class="overlay-close" id="videoClose" aria-label="关闭视频">×</button>
+      </div>
+      <div class="video-frame">
+        <video id="videoPlayer" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="video-foot">
+        <span id="videoMeta">20 s / 4096 × 1756 / 24 fps</span>
+        <span class="video-foot-actions">
+          <a class="video-source" id="videoSourceLink" href="#" target="_blank" rel="noopener">SOURCE FILE ↗</a>
+          <span class="video-hint">ESC 关闭</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay image-overlay" id="imageOverlay" hidden>
+    <div class="image-card" role="dialog" aria-modal="true" aria-labelledby="imageTitle">
+      <div class="image-head">
+        <div>
+          <p class="eyebrow" id="imageEyebrow">ARCHIVE PLAYER / ORIGINAL VIEW</p>
+          <h2 id="imageTitle">SCULPT</h2>
+          <p class="image-sub" id="imageSub"></p>
+        </div>
+        <button class="overlay-close" id="imageClose" aria-label="关闭原图">×</button>
+      </div>
+      <div class="image-stage" id="imageStage">
+        <img id="imageViewer" alt="" draggable="false">
+      </div>
+      <div class="image-thumbs" id="imageThumbs" aria-label="原图列表"></div>
+      <div class="image-foot">
+        <span id="imageMeta"></span>
+        <a class="image-original" id="imageOriginal" href="#" target="_blank" rel="noopener">OPEN ORIGINAL ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay resume-overlay" id="resumeOverlay" hidden>
+    <div class="resume-card" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+      <div class="resume-head">
+        <div>
+          <p class="eyebrow">TONGXIN / VISUAL ARCHIVE 2027</p>
+          <h2 id="resumeTitle">RESUME <span>/ 简历</span></h2>
+        </div>
+        <button class="overlay-close" id="resumeClose" aria-label="关闭简历">×</button>
+      </div>
+      <div class="resume-bar">
+        <div class="resume-tabs" role="tablist" aria-label="简历版本">
+          <button class="resume-tab is-active" type="button" data-resume="character">角色建模</button>
+          <button class="resume-tab" type="button" data-resume="lighting">灯光渲染</button>
+          <button class="resume-tab" type="button" data-resume="interactive">实时交互</button>
+        </div>
+        <a class="resume-open" id="resumeOpen" href="assets/resume/resume-character.pdf" target="_blank" rel="noopener">OPEN PDF ↗</a>
+      </div>
+      <div class="resume-frame">
+        <img id="resumeImage" src="assets/resume/resume-character.png" alt="童欣简历 — 角色建模" draggable="false">
+      </div>
+    </div>
+  </div>
+
+  <div class="loader" id="loader" role="status" aria-label="加载作品集">
+    <div class="loader-top"><span>03 / VISUAL ARCHIVE</span><span>TONGXIN / 2027</span></div>
+    <div class="loader-center">
+      <p class="loader-label">LOADING ARCHIVE</p>
+      <div class="loader-percent"><span id="loaderPercent">00</span><small>%</small></div>
+      <div class="loader-line"><span id="loaderBar"></span></div>
+    </div>
+    <div class="loader-bottom"><span id="loaderText">INITIALIZING</span><span>VISUAL ARCHIVE / 2027</span></div>
+  </div>
+
+  <script src="assets/js/originals.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
