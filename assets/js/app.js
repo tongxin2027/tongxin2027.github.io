@@ -235,8 +235,8 @@
   let playerImagesReady = false;
   let homeReady = false;
 
-  function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp?v=20261231k`; }
-  function thumbSrc(i) { return `assets/thumbs/${pad(i + 1)}.webp?v=20261231k`; }
+  function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp?v=20261231l`; }
+  function thumbSrc(i) { return `assets/thumbs/${pad(i + 1)}.webp?v=20261231l`; }
 
   /* ---------------- preload ---------------- */
   function boot() {
@@ -292,7 +292,7 @@
     applyRoute();
     applyQuery();
     window.setTimeout(maybePlayIntro, 760);
-    window.setTimeout(prefetchDeckImages, 1200);
+    window.setTimeout(prefetchDeckImages, 6500);
     window.setTimeout(hydratePlayerImages, 6500);
     requestAnimationFrame(() => loader.classList.add("is-done"));
     setTimeout(() => loader.setAttribute("hidden", ""), 700);
@@ -377,7 +377,9 @@
     home.dataset.field = mode;
 
     $$(".artifact-media img").forEach((img) => {
-      img.classList.toggle("is-active", img.dataset.field === mode);
+      const active = img.dataset.field === mode;
+      if (active && img.dataset.src && !img.hasAttribute("src")) img.src = img.dataset.src;
+      img.classList.toggle("is-active", active);
     });
     $$(".field-btn").forEach((button) => {
       const active = button.dataset.mode === mode;
