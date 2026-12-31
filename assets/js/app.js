@@ -291,6 +291,7 @@
     applyRoute();
     applyQuery();
     window.setTimeout(maybePlayIntro, 760);
+    window.setTimeout(prefetchDeckImages, 1200);
     window.setTimeout(hydratePlayerImages, 6500);
     requestAnimationFrame(() => loader.classList.add("is-done"));
     setTimeout(() => loader.setAttribute("hidden", ""), 700);
@@ -305,6 +306,14 @@
     playerImagesReady = true;
     $$(".thumb img[data-src], .index-card img[data-src]").forEach((img) => {
       if (!img.hasAttribute("src")) img.src = img.dataset.src;
+    });
+  }
+
+  function prefetchDeckImages() {
+    SLIDES.forEach((_, i) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = slideSrc(i);
     });
   }
 
