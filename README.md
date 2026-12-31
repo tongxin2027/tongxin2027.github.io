@@ -1,5 +1,7 @@
 # 童欣 TONGXIN — Visual Archive 2027
 
+Live site: <https://tongxin2027.github.io/>
+
 An interactive, zero-build portfolio site based on the 17-page PPT.
 
 ## Open / run
