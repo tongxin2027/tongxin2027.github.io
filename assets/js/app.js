@@ -171,7 +171,6 @@
 
   const PRELOAD = [
     "assets/home/sculpt.jpg",
-    "assets/home/eye-lines.png",
     ...Array.from({ length: 7 }, (_, i) => `assets/home/moon-phase-${pad(i + 1)}.png`),
     "assets/textures/topo.png",
     "assets/textures/halftone.png",
@@ -198,6 +197,7 @@
   let introEndTimer = null;
   let introPhaseTimer = null;
   let deckReady = false;
+  let playerImagesReady = false;
   let homeReady = false;
 
   function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp?v=20261231b`; }
@@ -230,6 +230,18 @@
   // Never let one slow image keep the whole archive on the loader.
   window.setTimeout(boot, 5000);
 
+  // A transient CDN / mobile-network failure should not leave a permanent hole.
+  document.addEventListener("error", (event) => {
+    const img = event.target;
+    if (!img || img.tagName !== "IMG") return;
+    const src = img.getAttribute("src");
+    if (!src || img.dataset.retry === "1" || src.startsWith("data:")) return;
+    img.dataset.retry = "1";
+    const url = new URL(src, window.location.href);
+    url.searchParams.set("retry", Date.now());
+    img.src = url.href;
+  }, true);
+
   function updateLoader() {
     const percent = Math.round((loaded / PRELOAD.length) * 100);
     loaderBar.style.width = `${percent}%`;
@@ -243,12 +255,21 @@
     applyRoute();
     applyQuery();
     window.setTimeout(maybePlayIntro, 760);
+    window.setTimeout(hydratePlayerImages, 6500);
     requestAnimationFrame(() => loader.classList.add("is-done"));
     setTimeout(() => loader.setAttribute("hidden", ""), 700);
     setTimeout(() => {
       hint.classList.add("is-gone");
       setTimeout(() => hint.setAttribute("hidden", ""), 600);
     }, 7000);
+  }
+
+  function hydratePlayerImages() {
+    if (playerImagesReady) return;
+    playerImagesReady = true;
+    $$(".thumb img[data-src], .index-card img[data-src]").forEach((img) => {
+      if (!img.hasAttribute("src")) img.src = img.dataset.src;
+    });
   }
 
   function initDeck() {
@@ -272,7 +293,7 @@
       thumb.className = "thumb";
       thumb.dataset.index = i;
       thumb.setAttribute("aria-label", `第 ${i + 1} 页：${slide.title}`);
-      thumb.innerHTML = `<img src="${slideSrc(i)}" alt="" draggable="false" loading="lazy" decoding="async"><span>${pad(i + 1)}</span>`;
+      thumb.innerHTML = `<img data-src="${slideSrc(i)}" alt="" draggable="false" decoding="async"><span>${pad(i + 1)}</span>`;
       thumb.addEventListener("click", () => go(i));
       thumbsEl.appendChild(thumb);
 
@@ -281,7 +302,7 @@
       card.className = "index-card";
       card.dataset.index = i;
       card.innerHTML = `
-        <img src="${slideSrc(i)}" alt="" draggable="false" loading="lazy" decoding="async">
+        <img data-src="${slideSrc(i)}" alt="" draggable="false" decoding="async">
         <span class="card-meta">
           <span class="card-no">${pad(i + 1)}</span>
           <span class="card-title">${slide.title}</span>
@@ -420,6 +441,8 @@
     moonEye.classList.remove("is-on", "is-hovering", "is-blinking");
     if (view === "home") {
       window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      hydratePlayerImages();
     }
   }
 
