@@ -72,7 +72,7 @@ Notes: the current folder is about 80 MB because it includes the source videos a
 - **Home / Field Terminal** — paper-white industrial archive interface with topographic / halftone / concentric field modes, large TONGXIN wordmark, five field tabs (01 SCULPT, 02 ILLUSTRATION, 03 VISUAL & RENDER, 04 GRAPHIC DESIGN, 05 MOTION), pointer coordinates, and a custom **moon-eye cursor**: blue curves extracted directly from the supplied eye reference for exact curvature (shortened outer tails and thickened while preserving the curve), a blue pupil, and all seven moon phases cropped from the latest `v18_4K_poster_row` strip, now with black circular bases and a thin black outer rim. Clicking advances to the next phase; the eye periodically looks left/right and blinks.
 - **Archive Player** — the 19-page deck in a full-screen web player: keyboard / wheel / swipe navigation, thumbnail filmstrip, 19-sheet index, fullscreen, PDF, and pointer/touch.
 - **Video** — top-right `REEL` plays the 2'14" portfolio film; the Blender sheet (page 8) has two video hotspots for the 20 s moon-phase strip and the 2.8 s glass cluster; `INDEX` also contains the reel entry.
-- **Loader** — percentage-based boot screen that preloads only a small core set (sculpt, seven moon phases, intro poster), with per-image timeouts and a 5-second hard cap; after the loader is gone the full 19-slide set prefetches in the background so player sheets are warm, while the small thumbnail/index set uses 480px thumbs. Failed image requests retry once to survive a transient mobile network/CDN miss.
+- **Loader** — brief percentage-based boot screen; it does not gate the home screen on image timing and boots after about 650 ms. A small core set (sculpt, seven moon phases, intro poster) preloads, the full 19-slide set prefetches in the background once the home is visible, and the player uses 480px thumbs for its filmstrip/index. Failed image requests retry once, and a small inline watchdog removes the loader if the app script never arrives.
 
 ## Controls
 
@@ -109,6 +109,8 @@ Notes: the current folder is about 80 MB because it includes the source videos a
 - `assets/slides/01.webp` … `19.webp` — exact renders of the 19 current PPT pages (1920 × 1081)
 - `assets/home/` — 4:5 home hero panels, eye curves, seven moon phases
 - `assets/originals/` — original artwork images extracted from the 19-page PPT, used by the gallery (page 1–19; excludes signatures/barcodes)
+- `assets/original-thumbs/` — 360px WebP thumbnails for the original-artwork gallery strip; the selected image still opens at full resolution
+- `assets/thumbs/` — 480px WebP thumbnails for the 19-sheet filmstrip and index
 - `assets/resume/` — the four rewritten one-page resumes, as both PNG previews and PDFs (角色建模 / 灯光渲染 / 实时交互 / 美术)
 - `assets/textures/` — topographic, halftone and concentric field textures
 - `assets/video/source/` — the three original source videos (reel 1080p / moon 4K / cluster 1080p); the video modal plays these and exposes a `SOURCE FILE ↗` link

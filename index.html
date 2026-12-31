@@ -8,7 +8,7 @@
   <meta name="description" content="童欣 2027 实习作品集 · 三维建模、渲染与数字绘画。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Crect x='8' y='8' width='48' height='48' fill='%231b2bff'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Consolas,monospace' font-weight='700' font-size='24' fill='white'%3E03%3C/text%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/home/intro-tlp03.webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261231g">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231k">
 </head>
 <body data-view="home">
 
@@ -57,7 +57,7 @@
       <div class="intro-eye" aria-hidden="true">
         <span class="intro-eye__moon"><img id="introMoon" src="assets/home/moon-phase-04.webp" alt=""></span>
         <span class="intro-eye__pupil"></span>
-        <img class="intro-eye__lines" src="assets/home/eye-lines.png?v=20261231g" alt="">
+        <img class="intro-eye__lines" src="assets/home/eye-lines.png?v=20261231k" alt="">
       </div>
     </div>
     <footer class="intro-bottom">
@@ -213,7 +213,7 @@
         <img class="moon-eye__moon-img" data-phase="6" src="assets/home/moon-phase-07.webp" alt="" draggable="false">
       </span>
       <span class="moon-eye__pupil"></span>
-      <img class="moon-eye__lines" src="assets/home/eye-lines.png?v=20261231g" alt="" draggable="false">
+      <img class="moon-eye__lines" src="assets/home/eye-lines.png?v=20261231k" alt="" draggable="false">
     </span>
   </div>
 
@@ -373,7 +373,17 @@
     <div class="loader-bottom"><span id="loaderText">INITIALIZING</span><span>VISUAL ARCHIVE / 2027</span></div>
   </div>
 
-  <script src="assets/js/originals.js?v=20261231g"></script>
-  <script src="assets/js/app.js?v=20261231g"></script>
+  <script>
+    window.__archiveBooted = false;
+    window.setTimeout(function () {
+      if (window.__archiveBooted) return;
+      var loader = document.getElementById("loader");
+      if (!loader) return;
+      loader.classList.add("is-done");
+      window.setTimeout(function () { loader.setAttribute("hidden", ""); }, 700);
+    }, 5000);
+  </script>
+  <script src="assets/js/originals.js?v=20261231k" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src+='&retry='+Date.now();}"></script>
+  <script src="assets/js/app.js?v=20261231k" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src+='&retry='+Date.now();}"></script>
 </body>
 </html>

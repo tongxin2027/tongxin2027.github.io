@@ -235,13 +235,14 @@
   let playerImagesReady = false;
   let homeReady = false;
 
-  function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp?v=20261231b`; }
-  function thumbSrc(i) { return `assets/thumbs/${pad(i + 1)}.webp?v=20261231e`; }
+  function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp?v=20261231k`; }
+  function thumbSrc(i) { return `assets/thumbs/${pad(i + 1)}.webp?v=20261231k`; }
 
   /* ---------------- preload ---------------- */
   function boot() {
     if (booted) return;
     booted = true;
+    window.__archiveBooted = true;
     loaded = PRELOAD.length;
     updateLoader();
     init();
@@ -263,8 +264,8 @@
     img.src = src;
   });
 
-  // Never let one slow image keep the whole archive on the loader.
-  window.setTimeout(boot, 5000);
+  // Do not gate the whole site on image timing; the loader is a brief intro, not a blocker.
+  window.setTimeout(boot, 650);
 
   // A transient CDN / mobile-network failure should not leave a permanent hole.
   document.addEventListener("error", (event) => {
@@ -415,6 +416,18 @@
     const params = new URLSearchParams(window.location.search);
     if (currentView() !== "home" || params.has("video") || params.has("index") || params.has("resume") || params.has("image") || params.get("intro") === "0" || reduceMotion) return;
     if (introTimer || !intro.hidden) return;
+
+    const hero = document.querySelector(".intro-light-hero img");
+    if (hero && (!hero.complete || !hero.naturalWidth)) {
+      if (!hero.dataset.waiting) {
+        hero.dataset.waiting = "1";
+        hero.addEventListener("load", () => {
+          delete hero.dataset.waiting;
+          maybePlayIntro();
+        }, { once: true });
+      }
+      return;
+    }
 
     let phaseIndex = 3;
     let finished = false;
@@ -683,7 +696,14 @@
   function renderImageGallery() {
     const item = imageGallery[imageGalleryIndex];
     if (!item) return;
-    imageViewer.src = item.src;
+    // Show the small thumb immediately, then swap in the full image once it arrives.
+    imageViewer.src = item.thumb || item.src;
+    const imageToken = imageGalleryIndex;
+    const fullImage = new Image();
+    fullImage.onload = () => {
+      if (imageToken === imageGalleryIndex) imageViewer.src = item.src;
+    };
+    fullImage.src = item.src;
     imageViewer.alt = item.title || imageTitle.textContent || "作品原图";
     imageOriginal.href = item.original || item.src;
     const dims = item.w && item.h ? ` · ${item.w} × ${item.h}` : "";
@@ -695,7 +715,7 @@
     imageThumbs.innerHTML = imageGallery.length > 1
       ? imageGallery.map((it, i) => `
           <button class="image-thumb ${i === imageGalleryIndex ? "is-active" : ""}" type="button" data-gallery="${i}" aria-label="作品原图 ${i + 1}">
-            <img src="${it.src}" alt="" draggable="false">
+            <img src="${it.thumb || it.src}" alt="" draggable="false" decoding="async">
           </button>`).join("")
       : "";
 
