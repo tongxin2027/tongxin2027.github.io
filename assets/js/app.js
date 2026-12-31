@@ -334,7 +334,7 @@
     let phaseIndex = 3;
     let finished = false;
     intro.hidden = false;
-    intro.classList.remove("is-space", "is-leaving");
+    intro.classList.remove("is-space", "is-leaving", "is-whitefade");
     introWord.textContent = "TONGXIN";
     introWord.classList.remove("is-long", "is-on");
     introSub.textContent = "VISUAL ARCHIVE / 2027";
@@ -345,6 +345,8 @@
       phaseIndex = (phaseIndex + 1) % 7;
       introMoon.src = `assets/home/moon-phase-${pad(phaseIndex + 1)}.png`;
     }, 240);
+
+    window.setTimeout(() => intro.classList.add("is-whitefade"), 280);
 
     introTimer = window.setTimeout(() => {
       intro.classList.add("is-space");
