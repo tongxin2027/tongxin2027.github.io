@@ -2,7 +2,7 @@
 
 Live site: <https://tongxin2027.github.io/>
 
-An interactive, zero-build portfolio site based on the 17-page PPT.
+An interactive, zero-build portfolio site based on the 19-page PPT.
 
 ## Open / run
 
@@ -70,7 +70,7 @@ Notes: the current folder is about 70 MB because it includes the source videos a
 ## Structure
 
 - **Home / Field Terminal** — paper-white industrial archive interface with topographic / halftone / concentric field modes, large TONGXIN wordmark, three field tabs, pointer coordinates, and a custom **moon-eye cursor**: blue curves extracted directly from the supplied eye reference for exact curvature (shortened outer tails and thickened while preserving the curve), a blue pupil, and all seven moon phases cropped from the latest `v18_4K_poster_row` strip, now with black circular bases and a thin black outer rim. Clicking advances to the next phase; the eye periodically looks left/right and blinks.
-- **Archive Player** — the 17-page deck in a full-screen web player: keyboard / wheel / swipe navigation, thumbnail filmstrip, 17-sheet index, fullscreen, PDF, and pointer/touch.
+- **Archive Player** — the 19-page deck in a full-screen web player: keyboard / wheel / swipe navigation, thumbnail filmstrip, 19-sheet index, fullscreen, PDF, and pointer/touch.
 - **Video** — top-right `REEL` plays the 2'14" portfolio film; the Blender sheet (page 8) has two video hotspots for the 20 s moon-phase strip and the 2.8 s glass cluster; `INDEX` also contains the reel entry.
 - **Loader** — percentage-based boot screen.
 
@@ -86,13 +86,13 @@ Notes: the current folder is about 70 MB because it includes the source videos a
 - Player: `←` / `→`, `PageUp` / `PageDown`, `Home` / `End` — page navigation
 - Mouse wheel / trackpad — page navigation
 - Swipe left/right — page navigation on touch
-- `G` — open the 17-sheet index
+- `G` — open the 19-sheet index
 - `F` — fullscreen
 - `R` — play the motion reel
 - `H` — return home from the player
 - `Esc` — close the intro, resume, original-image gallery or video modal
 - Top-right `REEL` — 2'14" portfolio film
-- Top-right `PDF` — opens the 17-page PDF
+- Top-right `PDF` — opens the 19-page PDF
 
 ## Deep links
 
@@ -106,14 +106,14 @@ Notes: the current folder is about 70 MB because it includes the source videos a
 
 ## Included media
 
-- `assets/slides/01.webp` … `17.webp` — exact renders of the 17 current PPT pages (1920 × 1081)
+- `assets/slides/01.webp` … `19.webp` — exact renders of the 19 current PPT pages (1920 × 1081)
 - `assets/home/` — 4:5 home hero panels, eye curves, seven moon phases
-- `assets/originals/` — original artwork images extracted from the 17-page PPT, used by the gallery (page 1–17; excludes signatures/barcodes)
+- `assets/originals/` — original artwork images extracted from the 19-page PPT, used by the gallery (page 1–19; excludes signatures/barcodes)
 - `assets/resume/` — the four rewritten one-page resumes, as both PNG previews and PDFs (角色建模 / 灯光渲染 / 实时交互 / 美术)
 - `assets/textures/` — topographic, halftone and concentric field textures
 - `assets/video/source/` — the three original source videos (reel 1080p / moon 4K / cluster 1080p); the video modal plays these and exposes a `SOURCE FILE ↗` link
 - `.nojekyll` — included so GitHub Pages serves the folder as pure static files
-- `assets/portfolio.pdf` — current 17-page PDF
+- `assets/portfolio.pdf` — current 19-page PDF
 
 ## Reference notes
 

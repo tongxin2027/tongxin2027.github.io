@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const TOTAL = 17;
+  const TOTAL = 19;
   const pad = (n) => String(n).padStart(2, "0");
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -16,6 +16,8 @@
     { title: "RESEARCH",              sub: "PROCESS PLATES" },
     { title: "UE / ENVIRONMENT",      sub: "APPENDIX" },
     { title: "BLENDER / MOTION",      sub: "2 STUDIES" },
+    { title: "BRAND / IDENTITY",      sub: "THE FOREST BISTRO" },
+    { title: "SYSTEM / APPLICATIONS", sub: "BRAND SYSTEM" },
     { title: "PART 02 / ILLUSTRATION", sub: "CHAPTER" },
     { title: "CHARACTERS",            sub: "DIGITAL PAINTING" },
     { title: "FAN ART / SEPHIROTH",   sub: "SERIES 04" },
@@ -62,8 +64,8 @@
         { n: "2025", u: "—", s: "2027" }
       ],
       enterCode: "FIELD 02",
-      page: 8,
-      galleryPage: 10,
+      page: 10,
+      galleryPage: 12,
       image: "assets/home/illustration.jpg"
     },
     visual: {
@@ -81,17 +83,17 @@
         { n: "20", u: "s", s: "MOON BELT" }
       ],
       enterCode: "FIELD 03",
-      page: 11,
+      page: 13,
       galleryPage: 5,
       image: "assets/home/visual.jpg"
     }
   };
 
   const RESUMES = {
-    character: { preview: "assets/resume/resume-character.png?v=20261231", pdf: "assets/resume/resume-character.pdf?v=20261231" },
-    lighting: { preview: "assets/resume/resume-lighting.png?v=20261231", pdf: "assets/resume/resume-lighting.pdf?v=20261231" },
-    interactive: { preview: "assets/resume/resume-interactive.png?v=20261231", pdf: "assets/resume/resume-interactive.pdf?v=20261231" },
-    art: { preview: "assets/resume/resume-art.png?v=20261231", pdf: "assets/resume/resume-art.pdf?v=20261231" }
+    character: { preview: "assets/resume/resume-character.png?v=20261231c", pdf: "assets/resume/resume-character.pdf?v=20261231c" },
+    lighting: { preview: "assets/resume/resume-lighting.png?v=20261231c", pdf: "assets/resume/resume-lighting.pdf?v=20261231c" },
+    interactive: { preview: "assets/resume/resume-interactive.png?v=20261231c", pdf: "assets/resume/resume-interactive.pdf?v=20261231c" },
+    art: { preview: "assets/resume/resume-art.png?v=20261231c", pdf: "assets/resume/resume-art.pdf?v=20261231c" }
   };
 
   const VIDEOS = {
@@ -101,7 +103,7 @@
       sub: "作品集演示视频 / 2025 — 2027",
       meta: "2'14'' / 1080p / 30 fps",
       source: "assets/video/source/reel-source.mp4",
-      poster: "assets/slides/01.webp"
+      poster: "assets/slides/01.webp?v=20261231b"
     },
     moon: {
       eyebrow: "BLENDER / STUDY 01",
@@ -109,7 +111,7 @@
       sub: "月相带 / 7 phases / 4096 × 1756",
       meta: "20 s / 4096 × 1756 / 24 fps",
       source: "assets/video/source/moon-source.mp4",
-      poster: "assets/slides/08.webp"
+      poster: "assets/slides/08.webp?v=20261231b"
     },
     cluster: {
       eyebrow: "BLENDER / STUDY 02",
@@ -117,7 +119,7 @@
       sub: "玻璃球 / 蓝色核心 / 1080p",
       meta: "2.8 s / 1080p / 30 fps",
       source: "assets/video/source/cluster-source.mp4",
-      poster: "assets/slides/08.webp"
+      poster: "assets/slides/08.webp?v=20261231b"
     }
   };
 
@@ -170,7 +172,7 @@
   const PRELOAD = [
     ...SLIDES.map((_, i) => slideSrc(i)),
     "assets/home/sculpt.jpg",
-    "assets/originals/page-05-01.jpg",
+    "assets/originals/page-05-01.jpg?v=20261231b",
     "assets/home/illustration.jpg",
     "assets/home/visual.jpg",
     "assets/home/eye-lines.png",
@@ -200,7 +202,7 @@
   let deckReady = false;
   let homeReady = false;
 
-  function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp`; }
+  function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp?v=20261231b`; }
 
   /* ---------------- preload ---------------- */
   PRELOAD.forEach((src) => {
