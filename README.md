@@ -81,8 +81,8 @@ Notes: the current folder is about 70 MB because it includes the source videos a
 - Home artwork: click the large artifact to open the **original artwork** images used in that field
 - Player: click the sheet image to open the **original artwork** images used on that sheet; click the thumbnails to browse all source works
 - Video modal: plays the source video; `SOURCE FILE ↗` opens the original file
-- Resume: the home `RESUME` button sits immediately to the right of `进入档案`; it opens the resume viewer with three versions (角色建模 / 灯光渲染 / 实时交互) and an `OPEN PDF ↗` link. The player top bar also has a `RESUME` entry.
-- Motion intro: on a normal home load, a two-act sequence runs after the loader — Act 1 opens on a white screen, then geometric shapes enter from right to left, followed by the full-bleed **TLP-03 / 第三月相** key visual, right-side info cards and TLP-03 title; text and info cards fade directly, without rising or tilted motion; Act 2 is the dark orbit / moon-eye / star flare / ripple / TONGXIN. Reference: the WeChat opening clip supplied in Dec 2026. `SKIP INTRO ↵` or Esc skips it; add `?intro=0` to skip automatically
+- Resume: the home `查看简历` button sits immediately to the right of `进入档案`; it opens the resume viewer with three versions (角色建模 / 灯光渲染 / 实时交互) and an `OPEN PDF ↗` link. The player top bar also has a `查看简历` entry; video buttons use `视频` / `查看视频`.
+- Motion intro: on a normal home load, a two-act sequence runs after the loader — Act 1 opens on a white screen, then the full-bleed **TLP-03 / 第三月相** key visual, right-side info cards and TLP-03 title fade in; text and info cards fade directly, without rising or tilted motion; Act 2 is the dark orbit / moon-eye / star flare / ripple / TONGXIN. Reference: the WeChat opening clip supplied in Dec 2026. `SKIP INTRO ↵` or Esc skips it; add `?intro=0` to skip automatically
 - Player: `←` / `→`, `PageUp` / `PageDown`, `Home` / `End` — page navigation
 - Mouse wheel / trackpad — page navigation
 - Swipe left/right — page navigation on touch
