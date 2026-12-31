@@ -1,5 +1,7 @@
 # 童欣 TONGXIN — Visual Archive 2027
 
+Live site: <https://tongxin2027.github.io/>
+
 An interactive, zero-build portfolio site based on the 17-page PPT.
 
 ## Open / run
@@ -67,7 +69,7 @@ Notes: the current folder is about 70 MB because it includes the source videos a
 
 ## Structure
 
-- **Home / Field Terminal** — paper-white industrial archive interface with topographic / halftone / concentric field modes, large TONGXIN wordmark, three field tabs, pointer coordinates, and a custom **moon-eye cursor**: blue curves extracted directly from the supplied eye reference for exact curvature (shortened outer tails and thickened while preserving the curve), a blue pupil, and all seven moon phases cropped from the latest `v18_4K_poster_row` strip with transparent black backgrounds / dark sides. Clicking advances to the next phase; the eye periodically looks left/right and blinks.
+- **Home / Field Terminal** — paper-white industrial archive interface with topographic / halftone / concentric field modes, large TONGXIN wordmark, three field tabs, pointer coordinates, and a custom **moon-eye cursor**: blue curves extracted directly from the supplied eye reference for exact curvature (shortened outer tails and thickened while preserving the curve), a blue pupil, and all seven moon phases cropped from the latest `v18_4K_poster_row` strip, now with black circular bases and a thin black outer rim. Clicking advances to the next phase; the eye periodically looks left/right and blinks.
 - **Archive Player** — the 17-page deck in a full-screen web player: keyboard / wheel / swipe navigation, thumbnail filmstrip, 17-sheet index, fullscreen, PDF, and pointer/touch.
 - **Video** — top-right `REEL` plays the 2'14" portfolio film; the Blender sheet (page 8) has two video hotspots for the 20 s moon-phase strip and the 2.8 s glass cluster; `INDEX` also contains the reel entry.
 - **Loader** — percentage-based boot screen.
@@ -80,7 +82,7 @@ Notes: the current folder is about 70 MB because it includes the source videos a
 - Player: click the sheet image to open the **original artwork** images used on that sheet; click the thumbnails to browse all source works
 - Video modal: plays the source video; `SOURCE FILE ↗` opens the original file
 - Resume: `RESUME` opens the resume viewer with three versions (角色建模 / 灯光渲染 / 实时交互) and an `OPEN PDF ↗` link
-- Motion intro: on a normal home load, a two-act sequence runs after the loader — Act 1 (blue/white light, sculpt, HUD cards, SCULPT), Act 2 (dark orbit, moon-eye, star flare, ripple, TONGXIN). Reference: the two WeChat opening clips supplied in Dec 2026. `SKIP INTRO ↵` or Esc skips it; add `?intro=0` to skip automatically
+- Motion intro: on a normal home load, a two-act sequence runs after the loader — Act 1 uses the full-bleed **TLP-03 / 第三月相** key visual with light, HUD cards and the TLP-03 title; Act 2 is the dark orbit / moon-eye / star flare / ripple / TONGXIN. Reference: the two WeChat opening clips supplied in Dec 2026. `SKIP INTRO ↵` or Esc skips it; add `?intro=0` to skip automatically
 - Player: `←` / `→`, `PageUp` / `PageDown`, `Home` / `End` — page navigation
 - Mouse wheel / trackpad — page navigation
 - Swipe left/right — page navigation on touch

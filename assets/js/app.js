@@ -169,6 +169,7 @@
   const PRELOAD = [
     ...SLIDES.map((_, i) => slideSrc(i)),
     "assets/home/sculpt.jpg",
+    "assets/originals/page-05-01.jpg",
     "assets/home/illustration.jpg",
     "assets/home/visual.jpg",
     "assets/home/eye-lines.png",

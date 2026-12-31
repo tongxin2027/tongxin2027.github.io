@@ -1061,7 +1061,8 @@ body.has-overlay .moon-eye { opacity: 0; }
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 50%;
-  background: transparent;
+  background: #000;
+  box-shadow: 0 0 0 1px #000;
   transform: translate(calc(-50% + var(--look-x)), -50%);
   transition: transform .55s cubic-bezier(.2,.8,.2,1);
 }
@@ -1811,4 +1812,32 @@ body.has-overlay .moon-eye { opacity: 0; }
   .intro-light-architecture { inset: 20% 0 10% 30%; }
   .intro-stars { opacity: .45; }
   .intro-flare { right: 6%; top: 12%; width: 180px; height: 180px; }
+}
+
+/* opening act 1: TLP-03 key visual as full-bleed base */
+.intro-light-hero {
+  inset: 0;
+  right: auto;
+  top: auto;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  filter: none;
+  mask-image: none;
+  -webkit-mask-image: none;
+  animation: intro-hero-in 1.7s cubic-bezier(.2,.8,.2,1) .08s both;
+}
+.intro-light-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  filter: contrast(1.08) saturate(.95) brightness(.94);
+}
+.intro-light-hero::after {
+  background: linear-gradient(90deg, rgba(3,5,14,.92) 0%, rgba(3,5,14,.68) 26%, rgba(3,5,14,.18) 55%, rgba(27,43,255,.14) 100%);
+  mix-blend-mode: normal;
+}
+.intro-light-copy {
+  text-shadow: 0 2px 24px rgba(0,0,0,.45);
 }
