@@ -65,18 +65,19 @@ npx vercel --prod
 
 Choose the current folder, no build command, and output directory `.`.
 
-Notes: the current folder is about 70 MB because it includes the source videos and the 53 original artwork images. GitHub Pages and Netlify are suitable for that size. Avoid dragging it into Cloudflare Pages without compressing the 27 MB reel first, because Cloudflare Pages rejects individual files over 25 MiB.
+Notes: the current folder is about 78 MB because it includes the source videos and the 68 original artwork images. GitHub Pages and Netlify are suitable for that size. Avoid dragging it into Cloudflare Pages without compressing the 27 MB reel first, because Cloudflare Pages rejects individual files over 25 MiB.
 
 ## Structure
 
 - **Home / Field Terminal** — paper-white industrial archive interface with topographic / halftone / concentric field modes, large TONGXIN wordmark, three field tabs, pointer coordinates, and a custom **moon-eye cursor**: blue curves extracted directly from the supplied eye reference for exact curvature (shortened outer tails and thickened while preserving the curve), a blue pupil, and all seven moon phases cropped from the latest `v18_4K_poster_row` strip, now with black circular bases and a thin black outer rim. Clicking advances to the next phase; the eye periodically looks left/right and blinks.
 - **Archive Player** — the 19-page deck in a full-screen web player: keyboard / wheel / swipe navigation, thumbnail filmstrip, 19-sheet index, fullscreen, PDF, and pointer/touch.
+- **Works directory** — below the first home screen, an `全部作品 / ALL WORKS` directory groups all 13 works into five categories (SCULPT, GRAPHIC DESIGN, ILLUSTRATION, VISUAL & RENDER, MOTION) with direct links into the player; the home footer also has a `全部作品 ↓` jump link.
 - **Video** — top-right `REEL` plays the 2'14" portfolio film; the Blender sheet (page 8) has two video hotspots for the 20 s moon-phase strip and the 2.8 s glass cluster; `INDEX` also contains the reel entry.
-- **Loader** — percentage-based boot screen.
+- **Loader** — percentage-based boot screen that preloads only the core home assets (not all slide images), with per-image timeouts and a 5-second hard cap; slide images are loaded on demand when the player opens.
 
 ## Controls
 
-- Home: `1 / 2 / 3` — switch field; click `进入档案` / nav to enter the player
+- Home: `1 / 2 / 3` — switch field; click `进入档案` / nav to enter the player; scroll below the home screen (or click `全部作品 ↓`) for the full categorized works directory
 - Home cursor: the moon-phase eye follows the pointer, blinks on its own and on click/pointer-down, cycles through all seven phases on click, looks left/right, and softly enlarges over interactive elements; desktop only
 - Home artwork: click the large artifact to open the **original artwork** images used in that field
 - Player: click the sheet image to open the **original artwork** images used on that sheet; click the thumbnails to browse all source works

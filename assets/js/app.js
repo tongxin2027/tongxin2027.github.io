@@ -170,21 +170,19 @@
   const enterBtn = $("#enterBtn");
 
   const PRELOAD = [
-    ...SLIDES.map((_, i) => slideSrc(i)),
     "assets/home/sculpt.jpg",
-    "assets/originals/page-05-01.jpg?v=20261231b",
-    "assets/home/illustration.jpg",
-    "assets/home/visual.jpg",
     "assets/home/eye-lines.png",
     ...Array.from({ length: 7 }, (_, i) => `assets/home/moon-phase-${pad(i + 1)}.png`),
     "assets/textures/topo.png",
     "assets/textures/halftone.png",
-    "assets/textures/concentric.png"
+    "assets/textures/concentric.png",
+    "assets/originals/page-05-01.jpg?v=20261231b"
   ];
 
   let current = 0;
   let currentField = "sculpt";
   let loaded = 0;
+  let booted = false;
   let wheelLocked = false;
   let touchStartX = null;
   let touchStartY = null;
@@ -205,15 +203,32 @@
   function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp?v=20261231b`; }
 
   /* ---------------- preload ---------------- */
+  function boot() {
+    if (booted) return;
+    booted = true;
+    loaded = PRELOAD.length;
+    updateLoader();
+    init();
+  }
+
   PRELOAD.forEach((src) => {
+    let finished = false;
     const img = new Image();
-    img.onload = img.onerror = () => {
+    const finish = () => {
+      if (finished || booted) return;
+      finished = true;
       loaded += 1;
       updateLoader();
-      if (loaded === PRELOAD.length) init();
+      if (loaded === PRELOAD.length) boot();
     };
+    img.onload = finish;
+    img.onerror = finish;
+    window.setTimeout(finish, 3500);
     img.src = src;
   });
+
+  // Never let one slow image keep the whole archive on the loader.
+  window.setTimeout(boot, 5000);
 
   function updateLoader() {
     const percent = Math.round((loaded / PRELOAD.length) * 100);
@@ -245,9 +260,10 @@
       layer.className = "slide-layer";
       layer.dataset.index = i;
       const img = document.createElement("img");
-      img.src = slideSrc(i);
+      img.dataset.src = slideSrc(i);
       img.alt = `Portfolio sheet ${pad(i + 1)} — ${slide.title}`;
       img.draggable = false;
+      img.decoding = "async";
       layer.appendChild(img);
       layersEl.appendChild(layer);
 
@@ -256,7 +272,7 @@
       thumb.className = "thumb";
       thumb.dataset.index = i;
       thumb.setAttribute("aria-label", `第 ${i + 1} 页：${slide.title}`);
-      thumb.innerHTML = `<img src="${slideSrc(i)}" alt="" draggable="false"><span>${pad(i + 1)}</span>`;
+      thumb.innerHTML = `<img src="${slideSrc(i)}" alt="" draggable="false" loading="lazy" decoding="async"><span>${pad(i + 1)}</span>`;
       thumb.addEventListener("click", () => go(i));
       thumbsEl.appendChild(thumb);
 
@@ -265,7 +281,7 @@
       card.className = "index-card";
       card.dataset.index = i;
       card.innerHTML = `
-        <img src="${slideSrc(i)}" alt="" draggable="false">
+        <img src="${slideSrc(i)}" alt="" draggable="false" loading="lazy" decoding="async">
         <span class="card-meta">
           <span class="card-no">${pad(i + 1)}</span>
           <span class="card-title">${slide.title}</span>
@@ -478,7 +494,18 @@
   }
 
   /* ---------------- player ---------------- */
+  function ensureSlideImage(index) {
+    const layer = layersEl.children[index];
+    if (!layer) return;
+    const img = layer.querySelector("img");
+    if (img && img.dataset.src && !img.hasAttribute("src")) img.src = img.dataset.src;
+  }
+
   function paint() {
+    ensureSlideImage(current);
+    ensureSlideImage(current - 1);
+    ensureSlideImage(current + 1);
+
     $$(".slide-layer").forEach((layer, i) => {
       const active = i === current;
       layer.classList.toggle("is-active", active);
