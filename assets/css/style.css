@@ -1952,3 +1952,18 @@ body.has-overlay .moon-eye { opacity: 0; }
   transition: opacity .55s ease;
 }
 .intro.is-whitefade .intro-whiteflash { opacity: 0; }
+
+/* CTA resume placement */
+.home-resume--cta {
+  padding: 13px 16px;
+  border-color: rgba(11,11,12,.5);
+  font-size: 9px;
+}
+.home-resume--cta:hover { border-color: #0b0b0c; }
+
+/* right-side info cards fade directly, no fly-in */
+.intro-light-hud { animation-name: intro-hud-fade; }
+@keyframes intro-hud-fade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
