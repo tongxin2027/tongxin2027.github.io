@@ -47,7 +47,7 @@
       enterCode: "FIELD 01",
       page: 2,
       galleryPage: 4,
-      image: "assets/home/sculpt.jpg"
+      image: "assets/home/sculpt.webp"
     },
     illustration: {
       no: "02",
@@ -66,7 +66,7 @@
       enterCode: "FIELD 02",
       page: 10,
       galleryPage: 12,
-      image: "assets/home/illustration.jpg"
+      image: "assets/home/illustration.webp"
     },
     visual: {
       no: "03",
@@ -85,7 +85,45 @@
       enterCode: "FIELD 03",
       page: 13,
       galleryPage: 5,
-      image: "assets/home/visual.jpg"
+      image: "assets/home/visual.webp"
+    },
+    graphic: {
+      no: "04",
+      name: "GRAPHIC DESIGN",
+      fieldLabel: "FIELD 04 / GRAPHIC DESIGN",
+      fieldMetric: "15 IMAGES / LOGO / PACKAGING / UI",
+      kicker: "SPECIMEN / THE FOREST BISTRO",
+      title: "THE FOREST BISTRO",
+      body: "品牌识别系统：树形标志、衬线字标、苔绿 / 奶油色配色，延伸到菜单、包装、空间导视与移动端界面。",
+      desc: "The Forest Bistro 品牌视觉：从标志、字体、色彩到包装、空间与移动端界面，一套完整的自然餐厅品牌识别。",
+      metrics: [
+        { n: "15", u: "IMAGES", s: "BRAND SYSTEM" },
+        { n: "02", u: "PAGES", s: "P.09—10" },
+        { n: "2025", u: "—", s: "IDENTITY" }
+      ],
+      enterCode: "FIELD 04",
+      page: 8,
+      galleryPage: 9,
+      image: "assets/home/brand.webp"
+    },
+    motion: {
+      no: "05",
+      name: "MOTION",
+      fieldLabel: "FIELD 05 / MOTION",
+      fieldMetric: "3 FILMS / 2'14'' REEL / 4K60",
+      kicker: "SELECTED / MOTION",
+      title: "MOTION STUDIES",
+      body: "2'14'' 作品集演示、20s 月相带与 2.8s 玻璃簇；Blender 渲染与 After Effects 合成。",
+      desc: "作品集演示视频、月相带与玻璃簇；动态影像、渲染与 4K 合成。",
+      metrics: [
+        { n: "03", u: "FILMS", s: "MOTION" },
+        { n: "2'14''", u: "REEL", s: "SELECTED" },
+        { n: "4K60", u: "—", s: "COMPOSITE" }
+      ],
+      enterCode: "FIELD 05",
+      page: 7,
+      galleryPage: 8,
+      image: "assets/home/motion.webp"
     }
   };
 
@@ -170,12 +208,9 @@
   const enterBtn = $("#enterBtn");
 
   const PRELOAD = [
-    "assets/home/sculpt.jpg",
-    ...Array.from({ length: 7 }, (_, i) => `assets/home/moon-phase-${pad(i + 1)}.png`),
-    "assets/textures/topo.png",
-    "assets/textures/halftone.png",
-    "assets/textures/concentric.png",
-    "assets/originals/page-05-01.jpg?v=20261231b"
+    "assets/home/sculpt.webp",
+    ...Array.from({ length: 7 }, (_, i) => `assets/home/moon-phase-${pad(i + 1)}.webp`),
+    "assets/home/intro-tlp03.webp"
   ];
 
   let current = 0;
@@ -201,6 +236,7 @@
   let homeReady = false;
 
   function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp?v=20261231b`; }
+  function thumbSrc(i) { return `assets/thumbs/${pad(i + 1)}.webp?v=20261231e`; }
 
   /* ---------------- preload ---------------- */
   function boot() {
@@ -293,7 +329,7 @@
       thumb.className = "thumb";
       thumb.dataset.index = i;
       thumb.setAttribute("aria-label", `第 ${i + 1} 页：${slide.title}`);
-      thumb.innerHTML = `<img data-src="${slideSrc(i)}" alt="" draggable="false" decoding="async"><span>${pad(i + 1)}</span>`;
+      thumb.innerHTML = `<img data-src="${thumbSrc(i)}" alt="" draggable="false" decoding="async"><span>${pad(i + 1)}</span>`;
       thumb.addEventListener("click", () => go(i));
       thumbsEl.appendChild(thumb);
 
@@ -302,7 +338,7 @@
       card.className = "index-card";
       card.dataset.index = i;
       card.innerHTML = `
-        <img data-src="${slideSrc(i)}" alt="" draggable="false" decoding="async">
+        <img data-src="${thumbSrc(i)}" alt="" draggable="false" decoding="async">
         <span class="card-meta">
           <span class="card-no">${pad(i + 1)}</span>
           <span class="card-title">${slide.title}</span>
@@ -378,12 +414,12 @@
     introWord.textContent = "TONGXIN";
     introWord.classList.remove("is-long", "is-on");
     introSub.textContent = "VISUAL ARCHIVE / 2027";
-    introMoon.src = "assets/home/moon-phase-04.png";
+    introMoon.src = "assets/home/moon-phase-04.webp";
     document.body.classList.add("has-overlay");
 
     introPhaseTimer = window.setInterval(() => {
       phaseIndex = (phaseIndex + 1) % 7;
-      introMoon.src = `assets/home/moon-phase-${pad(phaseIndex + 1)}.png`;
+      introMoon.src = `assets/home/moon-phase-${pad(phaseIndex + 1)}.webp`;
     }, 240);
 
     window.setTimeout(() => intro.classList.add("is-whitefade"), 280);
@@ -831,6 +867,8 @@
       if (event.key === "1") setField("sculpt");
       else if (event.key === "2") setField("illustration");
       else if (event.key === "3") setField("visual");
+      else if (event.key === "4") setField("graphic");
+      else if (event.key === "5") setField("motion");
       else if (event.key === "Enter") enterPlayer(FIELDS[currentField].page);
       else if (event.key.toLowerCase() === "r") openVideo("reel");
       else if (event.key.toLowerCase() === "f") toggleFullscreen();
@@ -933,8 +971,13 @@
   let phaseIndex = 3;
 
   function setPhase(index) {
-    phaseIndex = (index + PHASE_COUNT) % PHASE_COUNT;
-    $$(".moon-eye__moon-img").forEach((img) => {
+    const next = (index + PHASE_COUNT) % PHASE_COUNT;
+    const imgs = $$(".moon-eye__moon-img");
+    const target = imgs.find((img) => Number(img.dataset.phase) === next);
+    // Never switch to a phase that has not finished loading; keep the current moon instead of showing black.
+    if (!target || !target.complete || !target.naturalWidth) return;
+    phaseIndex = next;
+    imgs.forEach((img) => {
       img.classList.toggle("is-active", Number(img.dataset.phase) === phaseIndex);
     });
   }

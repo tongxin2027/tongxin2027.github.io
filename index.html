@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -7,7 +7,8 @@
   <title>童欣 TONGXIN — Visual Archive 2027</title>
   <meta name="description" content="童欣 2027 实习作品集 · 三维建模、渲染与数字绘画。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Crect x='8' y='8' width='48' height='48' fill='%231b2bff'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Consolas,monospace' font-weight='700' font-size='24' fill='white'%3E03%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261231e">
+  <link rel="preload" as="image" href="assets/home/intro-tlp03.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231f">
 </head>
 <body data-view="home">
 
@@ -23,7 +24,7 @@
     <div class="intro-light" id="introLight" aria-hidden="true">
       <div class="intro-light-flash"></div>
       <div class="intro-light-glow"></div>
-      <div class="intro-light-hero"><img src="assets/originals/page-05-01.jpg" alt=""></div>
+      <div class="intro-light-hero"><img src="assets/home/intro-tlp03.webp" alt="" fetchpriority="high" decoding="async"></div>
       <div class="intro-light-sparkles">
         <i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
@@ -54,14 +55,14 @@
         <p class="intro-sub" id="introSub">FIELD 01 / SCULPT</p>
       </div>
       <div class="intro-eye" aria-hidden="true">
-        <span class="intro-eye__moon"><img id="introMoon" src="assets/home/moon-phase-04.png" alt=""></span>
+        <span class="intro-eye__moon"><img id="introMoon" src="assets/home/moon-phase-04.webp" alt=""></span>
         <span class="intro-eye__pupil"></span>
-        <img class="intro-eye__lines" src="assets/home/eye-lines.png?v=20261231e" alt="">
+        <img class="intro-eye__lines" src="assets/home/eye-lines.png?v=20261231f" alt="">
       </div>
     </div>
     <footer class="intro-bottom">
       <span>OBSERVATION / STAIN / DIVISION / RECURRENCE</span>
-      <span>19 SHEETS / 03 FIELDS / 03 VIDEOS</span>
+      <span>19 SHEETS / 05 FIELDS / 03 VIDEOS</span>
     </footer>
     <button class="intro-skip" id="introSkip" type="button">SKIP INTRO ↵</button>
   </div>
@@ -150,9 +151,11 @@
         <div class="home-art-glow" aria-hidden="true"></div>
         <div class="artifact" id="artifact" role="button" tabindex="0" aria-label="查看当前作品领域的主图原图">
           <div class="artifact-media" id="artifactMedia">
-            <img data-field="sculpt" class="is-active" src="assets/home/sculpt.jpg" alt="心形高模与骷髅坐像" draggable="false">
-            <img data-field="illustration" src="assets/home/illustration.jpg" alt="角色插画系列" draggable="false">
-            <img data-field="visual" src="assets/home/visual.jpg" alt="TLP-03 海报" draggable="false">
+            <img data-field="sculpt" class="is-active" src="assets/home/sculpt.webp" alt="心形高模与骷髅坐像" draggable="false">
+            <img data-field="illustration" src="assets/home/illustration.webp" alt="角色插画系列" draggable="false">
+            <img data-field="visual" src="assets/home/visual.webp" alt="TLP-03 海报" draggable="false">
+            <img data-field="graphic" src="assets/home/brand.webp" alt="The Forest Bistro 品牌视觉" draggable="false">
+            <img data-field="motion" src="assets/home/motion.webp" alt="玻璃簇动态作品" draggable="false">
           </div>
           <div class="artifact-top">
             <div>
@@ -185,89 +188,32 @@
         <button class="field-btn" type="button" data-mode="visual" role="tab" aria-selected="false">
           <span class="field-no">03</span><strong>VISUAL &amp; RENDER</strong><small>第三月相</small>
         </button>
+        <button class="field-btn" type="button" data-mode="graphic" role="tab" aria-selected="false">
+          <span class="field-no">04</span><strong>GRAPHIC DESIGN</strong><small>品牌 / 平面</small>
+        </button>
+        <button class="field-btn" type="button" data-mode="motion" role="tab" aria-selected="false">
+          <span class="field-no">05</span><strong>MOTION</strong><small>视频 / 时间</small>
+        </button>
       </div>
       <div class="home-meta">
-        <span>03 FIELDS</span><span>19 SHEETS</span><a class="home-allworks" href="#works">全部作品 <span>↓</span></a><span id="cursorCoords">X 0000 / Y 0000</span>
+        <span>05 FIELDS</span><span>19 SHEETS</span><span id="cursorCoords">X 0000 / Y 0000</span>
       </div>
     </footer>
-  </section>
-
-  <section class="works-index" id="works" aria-labelledby="worksTitle">
-    <div class="works-inner">
-      <header class="works-head">
-        <div>
-          <p class="works-kicker">TONGXIN / VISUAL ARCHIVE / 2027</p>
-          <h2 id="worksTitle">全部作品 <span>/ ALL WORKS</span></h2>
-        </div>
-        <p class="works-hint">点击任意作品直接进入档案播放器<br><span>13 WORKS + 3 MOTION / 19 SHEETS</span></p>
-      </header>
-
-      <div class="works-grid">
-        <section class="works-cat">
-          <div class="works-cat-head"><span class="works-cat-no">01</span><h3>SCULPT</h3><small>3D / 高模 / 过程</small></div>
-          <ul class="works-list">
-            <li><a href="#p04" data-enter="3"><span class="work-page">P.04</span><span class="work-name">Heart / Skull</span><span class="work-note">ZBrush 高模</span></a></li>
-            <li><a href="#p06" data-enter="5"><span class="work-page">P.06</span><span class="work-name">Research</span><span class="work-note">过程图 / 6 plates</span></a></li>
-            <li><a href="#p07" data-enter="6"><span class="work-page">P.07</span><span class="work-name">UE / Environment</span><span class="work-note">场景与灯光</span></a></li>
-            <li><a href="#p08" data-enter="7"><span class="work-page">P.08</span><span class="work-name">Blender / Motion</span><span class="work-note">月相带 / Cluster</span></a></li>
-          </ul>
-        </section>
-
-        <section class="works-cat">
-          <div class="works-cat-head"><span class="works-cat-no">02</span><h3>ILLUSTRATION</h3><small>人物 / 同人</small></div>
-          <ul class="works-list">
-            <li><a href="#p12" data-enter="11"><span class="work-page">P.12</span><span class="work-name">Characters</span><span class="work-note">角色设定</span></a></li>
-            <li><a href="#p13" data-enter="12"><span class="work-page">P.13</span><span class="work-name">Fan Art / Sephiroth</span><span class="work-note">同人系列</span></a></li>
-          </ul>
-        </section>
-
-        <section class="works-cat">
-          <div class="works-cat-head"><span class="works-cat-no">03</span><h3>VISUAL &amp; RENDER</h3><small>第三月相 / 影像</small></div>
-          <ul class="works-list">
-            <li><a href="#p05" data-enter="4"><span class="work-page">P.05</span><span class="work-name">TLP-03 / Key Visual</span><span class="work-note">海报</span></a></li>
-            <li><a href="#p15" data-enter="14"><span class="work-page">P.15</span><span class="work-name">Project 01</span><span class="work-note">《第三月相》</span></a></li>
-            <li><a href="#p16" data-enter="15"><span class="work-page">P.16</span><span class="work-name">Four Acts</span><span class="work-note">四幕</span></a></li>
-            <li><a href="#p17" data-enter="16"><span class="work-page">P.17</span><span class="work-name">Render</span><span class="work-note">4K / 合成</span></a></li>
-            <li><a href="#p18" data-enter="17"><span class="work-page">P.18</span><span class="work-name">Concepts</span><span class="work-note">AI 概念研究</span></a></li>
-          </ul>
-        </section>
-
-        <section class="works-cat">
-          <div class="works-cat-head"><span class="works-cat-no">04</span><h3>GRAPHIC DESIGN</h3><small>品牌 / 版式 / 应用</small></div>
-          <ul class="works-list">
-            <li><a href="#p09" data-enter="8"><span class="work-page">P.09</span><span class="work-name">Brand / Identity</span><span class="work-note">The Forest Bistro</span></a></li>
-            <li><a href="#p10" data-enter="9"><span class="work-page">P.10</span><span class="work-name">System / Applications</span><span class="work-note">包装 / 空间 / UI</span></a></li>
-          </ul>
-        </section>
-
-        <section class="works-cat">
-          <div class="works-cat-head"><span class="works-cat-no">05</span><h3>MOTION</h3><small>视频 / 时间</small></div>
-          <ul class="works-list">
-            <li><button type="button" data-video="reel"><span class="work-page">VIDEO</span><span class="work-name">Motion Reel</span><span class="work-note">2'14'' / 作品集演示</span></button></li>
-            <li><button type="button" data-video="moon"><span class="work-page">VIDEO</span><span class="work-name">Moon Phase Belt</span><span class="work-note">20s / 月相带</span></button></li>
-            <li><button type="button" data-video="cluster"><span class="work-page">VIDEO</span><span class="work-name">Glass Cluster</span><span class="work-note">2.8s / 玻璃簇</span></button></li>
-          </ul>
-        </section>
-      <div class="works-foot">
-        <span>13 WORKS + 3 MOTION / 19 SHEETS</span>
-        <a href="#home" class="works-top">BACK TO TOP ↑</a>
-      </div>
-    </div>
   </section>
 
   <div class="moon-eye" id="moonEye" aria-hidden="true">
     <span class="moon-eye__inner">
       <span class="moon-eye__moon">
-        <img class="moon-eye__moon-img" data-phase="0" src="assets/home/moon-phase-01.png" alt="" draggable="false">
-        <img class="moon-eye__moon-img" data-phase="1" src="assets/home/moon-phase-02.png" alt="" draggable="false">
-        <img class="moon-eye__moon-img" data-phase="2" src="assets/home/moon-phase-03.png" alt="" draggable="false">
-        <img class="moon-eye__moon-img is-active" data-phase="3" src="assets/home/moon-phase-04.png" alt="" draggable="false">
-        <img class="moon-eye__moon-img" data-phase="4" src="assets/home/moon-phase-05.png" alt="" draggable="false">
-        <img class="moon-eye__moon-img" data-phase="5" src="assets/home/moon-phase-06.png" alt="" draggable="false">
-        <img class="moon-eye__moon-img" data-phase="6" src="assets/home/moon-phase-07.png" alt="" draggable="false">
+        <img class="moon-eye__moon-img" data-phase="0" src="assets/home/moon-phase-01.webp" alt="" draggable="false">
+        <img class="moon-eye__moon-img" data-phase="1" src="assets/home/moon-phase-02.webp" alt="" draggable="false">
+        <img class="moon-eye__moon-img" data-phase="2" src="assets/home/moon-phase-03.webp" alt="" draggable="false">
+        <img class="moon-eye__moon-img is-active" data-phase="3" src="assets/home/moon-phase-04.webp" alt="" draggable="false">
+        <img class="moon-eye__moon-img" data-phase="4" src="assets/home/moon-phase-05.webp" alt="" draggable="false">
+        <img class="moon-eye__moon-img" data-phase="5" src="assets/home/moon-phase-06.webp" alt="" draggable="false">
+        <img class="moon-eye__moon-img" data-phase="6" src="assets/home/moon-phase-07.webp" alt="" draggable="false">
       </span>
       <span class="moon-eye__pupil"></span>
-      <img class="moon-eye__lines" src="assets/home/eye-lines.png?v=20261231e" alt="" draggable="false">
+      <img class="moon-eye__lines" src="assets/home/eye-lines.png?v=20261231f" alt="" draggable="false">
     </span>
   </div>
 
@@ -427,7 +373,7 @@
     <div class="loader-bottom"><span id="loaderText">INITIALIZING</span><span>VISUAL ARCHIVE / 2027</span></div>
   </div>
 
-  <script src="assets/js/originals.js?v=20261231e"></script>
-  <script src="assets/js/app.js?v=20261231e"></script>
+  <script src="assets/js/originals.js?v=20261231f"></script>
+  <script src="assets/js/app.js?v=20261231f"></script>
 </body>
 </html>

@@ -571,16 +571,20 @@ body[data-view="home"] .hint { display: none; }
   transition: opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1);
   will-change: opacity, transform;
 }
-.field--topo { background-image: url("../textures/topo.png"); }
-.field--halftone { background-image: url("../textures/halftone.png"); background-size: min(1200px, 100vw) auto; }
-.field--concentric { background-image: url("../textures/concentric.png"); background-size: min(1080px, 92vw) auto; }
+.field--topo { background-image: url("../textures/topo.webp"); }
+.field--halftone { background-image: url("../textures/halftone.webp"); background-size: min(1200px, 100vw) auto; }
+.field--concentric { background-image: url("../textures/concentric.webp"); background-size: min(1080px, 92vw) auto; }
 .home[data-field="sculpt"] .field--topo { opacity: .92; }
 .home[data-field="illustration"] .field--halftone { opacity: .6; }
 .home[data-field="visual"] .field--concentric { opacity: .7; }
+.home[data-field="graphic"] .field--halftone { opacity: .6; }
+.home[data-field="motion"] .field--concentric { opacity: .7; }
 
 .home[data-field="sculpt"] { background: #e9e8e3; }
 .home[data-field="illustration"] { background: #e9e8e3; }
 .home[data-field="visual"] { background: #e8e7e2; }
+.home[data-field="graphic"] { background: #e9e8e3; }
+.home[data-field="motion"] { background: #e8e7e2; }
 
 .home-grid {
   position: absolute;
@@ -1997,7 +2001,7 @@ body[data-view="player"] .works-index { display: none; }
   position: absolute;
   inset: 0;
   opacity: .34;
-  background: url("../textures/topo.png") center / cover no-repeat;
+  background: url("../textures/topo.webp") center / cover no-repeat;
   mix-blend-mode: multiply;
   pointer-events: none;
 }
