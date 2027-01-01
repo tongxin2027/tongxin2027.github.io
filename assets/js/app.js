@@ -278,6 +278,9 @@
     img.src = src;
   });
 
+  // Start the default resume preview as soon as the inline script runs.
+  preloadResumePreview("character");
+
   // Do not gate the whole site on image timing; the loader is a brief intro, not a blocker.
   window.setTimeout(boot, 650);
 
@@ -306,7 +309,7 @@
     applyRoute();
     applyQuery();
     window.setTimeout(maybePlayIntro, 760);
-    window.setTimeout(prefetchLaunchAssets, 1000);
+    prefetchLaunchAssets();
     requestAnimationFrame(() => loader.classList.add("is-done"));
     setTimeout(() => loader.setAttribute("hidden", ""), 700);
     setTimeout(() => {
@@ -335,6 +338,39 @@
       };
       link.addEventListener("pointerenter", warmLink, { passive: true });
       link.addEventListener("focus", warmLink);
+    });
+    const fieldTextures = {
+      sculpt: "assets/textures/topo.webp",
+      illustration: "assets/textures/halftone.webp",
+      graphic: "assets/textures/halftone.webp",
+      visual: "assets/textures/concentric.webp",
+      motion: "assets/textures/concentric.webp"
+    };
+    $$(".field-btn").forEach((button) => {
+      const mode = button.dataset.mode;
+      const field = FIELDS[mode];
+      if (!field) return;
+      const warmField = () => {
+        const preview = new Image();
+        preview.decoding = "async";
+        preview.src = field.image;
+        const texture = fieldTextures[mode];
+        if (texture) {
+          const tex = new Image();
+          tex.decoding = "async";
+          tex.src = texture;
+        }
+        ensureSlideImage(field.page);
+      };
+      button.addEventListener("pointerenter", warmField, { passive: true });
+      button.addEventListener("focus", warmField);
+    });
+    resumeTabs.forEach((button) => {
+      const tab = button.dataset.resume;
+      if (!tab) return;
+      const warmTab = () => preloadResumePreview(tab);
+      button.addEventListener("pointerenter", warmTab, { passive: true });
+      button.addEventListener("focus", warmTab);
     });
   }
 
@@ -373,7 +409,10 @@
     if (!resumeOverlay.hidden || !videoOverlay.hidden || !imageOverlay.hidden || !indexOverlay.hidden) return;
     const resumeImg = preloadResumePreview("character");
     const slideImg = ensureSlideImage(FIELDS[currentField].page);
-    whenImagesReady([resumeImg, slideImg], () => window.setTimeout(enableHomeTextures, 120));
+    whenImagesReady([resumeImg, slideImg], () => {
+      const coverImg = ensureSlideImage(0);
+      whenImagesReady([coverImg], () => window.setTimeout(enableHomeTextures, 120));
+    });
   }
 
   function whenImagesReady(images, callback) {

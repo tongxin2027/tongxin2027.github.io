@@ -72,7 +72,7 @@ Notes: the current folder is about 80 MB because it includes the source videos a
 - **Home / Field Terminal** — paper-white industrial archive interface with topographic / halftone / concentric field modes, large TONGXIN wordmark, five field tabs (01 SCULPT, 02 ILLUSTRATION, 03 VISUAL & RENDER, 04 GRAPHIC DESIGN, 05 MOTION), pointer coordinates, and a custom **moon-eye cursor**: blue curves extracted directly from the supplied eye reference for exact curvature (shortened outer tails and thickened while preserving the curve), a blue pupil, and all seven moon phases cropped from the latest `v18_4K_poster_row` strip, now with black circular bases and a thin black outer rim. Clicking advances to the next phase; the eye periodically looks left/right and blinks.
 - **Archive Player** — the 19-page deck in a full-screen web player: keyboard / wheel / swipe navigation, thumbnail filmstrip, 19-sheet index, fullscreen, PDF, and pointer/touch.
 - **Video** — top-right `REEL` plays the 2'14" portfolio film; the Blender sheet (page 8) has two video hotspots for the 20 s moon-phase strip and the 2.8 s glass cluster; `INDEX` also contains the reel entry.
-- **Loader** — brief percentage-based boot screen; it does not gate the home screen on image timing and boots after about 650 ms. The intro poster, all seven moon phases and the eye outline are embedded in the document and shared by the intro and cursor, so phase changes need no network requests; the native cursor stays visible until the custom eye is decoded. Launch prefetch is limited to the default resume preview plus the current-field slide; the cover slide is warmed on hover or loaded on demand. Home textures are fetched per active field only after those two images are ready (or when the intro ends), so they do not compete with the resume and first portfolio sheet. The rest of the deck and its 480px thumbs load on demand; a thumbnail is shown while a full slide loads. Failed image requests retry once, and a small inline watchdog removes the loader if the app script never arrives.
+- **Loader** — brief percentage-based boot screen; it does not gate the home screen on image timing and boots after about 650 ms. The intro poster, all seven moon phases and the eye outline are embedded in the document and shared by the intro and cursor, so phase changes need no network requests; the native cursor stays visible until the custom eye is decoded. The default resume preview starts as soon as the inline script runs, and the current-field slide starts at boot. Once those are ready, the cover slide is prefetched, then the active home texture; field entries, resume tabs and player links are also warmed on hover/focus. The rest of the deck and its 480px thumbs load on demand; a thumbnail is shown while a full slide loads. Failed image requests retry once, and a small inline watchdog removes the loader if the app script never arrives.
 
 ## Controls
 
@@ -92,7 +92,7 @@ Notes: the current folder is about 80 MB because it includes the source videos a
 - `H` — return home from the player
 - `Esc` — close the intro, resume, original-image gallery or video modal
 - Top-right `REEL` — 2'14" portfolio film
-- Top-right `PDF` — opens the 19-page PDF
+- Top-right `PDF` — opens the web-reading 19-page PDF (`assets/portfolio-web.pdf`, about 2.6 MB)
 
 ## Deep links
 
@@ -116,6 +116,7 @@ Notes: the current folder is about 80 MB because it includes the source videos a
 - `assets/video/source/` — the three original source videos (reel 1080p / moon 4K / cluster 1080p); the video modal plays these and exposes a `SOURCE FILE ↗` link
 - `.nojekyll` — included so GitHub Pages serves the folder as pure static files
 - `assets/portfolio.pdf` — current 19-page PDF
+- `assets/portfolio-web.pdf` — 19-page web-reading PDF generated from the 1600px slides; kept lighter for the player's PDF button
 
 ## Reference notes
 
