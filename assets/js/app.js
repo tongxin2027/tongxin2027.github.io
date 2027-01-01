@@ -210,9 +210,9 @@
 
   const PRELOAD = [
     "assets/home/sculpt.webp",
-    ...Array.from({ length: 7 }, (_, i) => `assets/home/moon-phase-${pad(i + 1)}.webp`),
   ];
   const moonReady = new Set();
+  const resumePreloads = new Map();
 
   let current = 0;
   let currentField = "sculpt";
@@ -235,6 +235,8 @@
   let deckReady = false;
   let playerImagesReady = false;
   let homeReady = false;
+  let launchPrefetchStarted = false;
+  let resumeWarmStarted = false;
 
   function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp?v=20261231n`; }
   function thumbSrc(i) { return `assets/thumbs/${pad(i + 1)}.webp?v=20261231n`; }
@@ -296,14 +298,37 @@
     applyRoute();
     applyQuery();
     window.setTimeout(maybePlayIntro, 760);
-    window.setTimeout(prefetchDeckImages, 6500);
-    window.setTimeout(hydratePlayerImages, 6500);
+    window.setTimeout(prefetchLaunchAssets, 1000);
     requestAnimationFrame(() => loader.classList.add("is-done"));
     setTimeout(() => loader.setAttribute("hidden", ""), 700);
     setTimeout(() => {
       hint.classList.add("is-gone");
       setTimeout(() => hint.setAttribute("hidden", ""), 600);
     }, 7000);
+
+    const warmResume = () => preloadResumePreview("character");
+    ["homeResumeBtn", "resumeBtn"].forEach((id) => {
+      const button = $("#" + id);
+      if (!button) return;
+      button.addEventListener("pointerenter", warmResume, { passive: true });
+      button.addEventListener("focus", warmResume);
+    });
+    if (enterBtn) {
+      const warmEnter = () => {
+        ensureSlideImage(0);
+        ensureSlideImage(FIELDS[currentField].page);
+      };
+      enterBtn.addEventListener("pointerenter", warmEnter, { passive: true });
+      enterBtn.addEventListener("focus", warmEnter);
+    }
+    $$('a[href^="#p"]').forEach((link) => {
+      const warmLink = () => {
+        const match = link.getAttribute("href").match(/p(\d+)/);
+        if (match) ensureSlideImage(Number(match[1]) - 1);
+      };
+      link.addEventListener("pointerenter", warmLink, { passive: true });
+      link.addEventListener("focus", warmLink);
+    });
   }
 
   function hydratePlayerImages() {
@@ -314,12 +339,49 @@
     });
   }
 
-  function prefetchDeckImages() {
-    SLIDES.forEach((_, i) => {
-      const img = new Image();
-      img.decoding = "async";
-      img.src = slideSrc(i);
+  function preloadResumePreview(key) {
+    const src = RESUMES[key];
+    if (!src || resumePreloads.has(key)) return;
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src.preview;
+    resumePreloads.set(key, img);
+  }
+
+  function warmOtherResumes(activeKey) {
+    if (resumeWarmStarted) return;
+    resumeWarmStarted = true;
+    Object.keys(RESUMES).forEach((key) => {
+      if (key !== activeKey) preloadResumePreview(key);
     });
+  }
+
+  function prefetchLaunchAssets() {
+    if (launchPrefetchStarted) return;
+    launchPrefetchStarted = true;
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("video") || params.has("image") || params.has("resume") || params.has("index") || currentView() !== "home") return;
+    if (!resumeOverlay.hidden || !videoOverlay.hidden || !imageOverlay.hidden || !indexOverlay.hidden) return;
+    preloadResumePreview("character");
+    ensureSlideImage(0);
+    ensureSlideImage(FIELDS[currentField].page);
+  }
+
+  function preloadIntroMoons() {
+    const srcs = [1, 2, 3, 5, 6, 7].map((n) => `assets/home/moon-phase-${pad(n)}.webp`);
+    let index = 0;
+    const next = () => {
+      if (index >= srcs.length) return;
+      const src = srcs[index++];
+      const img = new Image();
+      img.onload = () => {
+        moonReady.add(src);
+        window.setTimeout(next, 100);
+      };
+      img.onerror = () => window.setTimeout(next, 100);
+      img.src = src;
+    };
+    next();
   }
 
   function initDeck() {
@@ -455,6 +517,7 @@
     introSub.textContent = "VISUAL ARCHIVE / 2027";
     introMoon.src = introMoonInitialSrc;
     document.body.classList.add("has-overlay");
+    window.setTimeout(preloadIntroMoons, 350);
 
     introPhaseTimer = window.setInterval(() => {
       phaseIndex = (phaseIndex + 1) % 7;
@@ -517,7 +580,9 @@
   function setView(view) {
     document.body.dataset.view = view;
     moonEye.classList.remove("is-on", "is-hovering", "is-blinking");
+    document.body.classList.remove("cursor-on");
     if (view === "home") {
+      home.classList.add("textures-on");
       window.scrollTo({ top: 0, behavior: "instant" });
     } else {
       hydratePlayerImages();
@@ -599,6 +664,7 @@
     const layer = layersEl.children[index];
     if (!layer) return;
     const img = layer.querySelector("img");
+    if (!layer.style.backgroundImage) layer.style.backgroundImage = `url("${thumbSrc(index)}")`;
     if (img && img.dataset.src && !img.hasAttribute("src")) img.src = img.dataset.src;
   }
 
@@ -767,6 +833,7 @@
     resumeImage.src = src.preview;
     resumeImage.alt = `童欣简历 — ${buttonLabel(tab)}`;
     resumeOpen.href = src.pdf;
+    window.setTimeout(() => warmOtherResumes(tab), 350);
   }
 
   function buttonLabel(tab) {
@@ -983,6 +1050,20 @@
   }, { passive: true });
 
   /* ---------------- home pointer atmosphere ---------------- */
+  const cursorMoonImages = $$(".moon-eye__moon-img");
+  let cursorReady = false;
+  if (cursorMoonImages.length) {
+    Promise.all(cursorMoonImages.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())))
+      .then(() => { cursorReady = cursorMoonImages.some((img) => img.naturalWidth > 0); });
+  }
+
+  // Keep the native cursor until the custom eye is decoded; never leave the pointer invisible.
+  new MutationObserver(() => {
+    if (!document.body.classList.contains("has-overlay")) return;
+    if (document.body.classList.contains("cursor-on")) document.body.classList.remove("cursor-on");
+    if (moonEye.classList.contains("is-on")) moonEye.classList.remove("is-on", "is-hovering");
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
   home.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
     const nx = (event.clientX / window.innerWidth) * 2 - 1;
@@ -992,12 +1073,17 @@
     home.style.setProperty("--gx", `${Math.round((event.clientX / window.innerWidth) * 100)}%`);
     home.style.setProperty("--gy", `${Math.round((event.clientY / window.innerHeight) * 100)}%`);
 
-    moonEye.classList.add("is-on");
-    moonEye.style.left = `${event.clientX}px`;
-    moonEye.style.top = `${event.clientY}px`;
-
-    const interactive = event.target.closest("button, a, .artifact");
-    moonEye.classList.toggle("is-hovering", Boolean(interactive));
+    if (cursorReady) {
+      document.body.classList.add("cursor-on");
+      moonEye.classList.add("is-on");
+      moonEye.style.left = `${event.clientX}px`;
+      moonEye.style.top = `${event.clientY}px`;
+      const interactive = event.target.closest("button, a, .artifact");
+      moonEye.classList.toggle("is-hovering", Boolean(interactive));
+    } else {
+      moonEye.classList.remove("is-on", "is-hovering");
+      document.body.classList.remove("cursor-on");
+    }
 
     const x = Math.round((event.clientX / window.innerWidth) * 9999);
     const y = Math.round((event.clientY / window.innerHeight) * 9999);
@@ -1006,6 +1092,7 @@
 
   home.addEventListener("pointerleave", () => {
     moonEye.classList.remove("is-on", "is-hovering");
+    document.body.classList.remove("cursor-on");
   });
 
   home.addEventListener("pointerdown", (event) => {

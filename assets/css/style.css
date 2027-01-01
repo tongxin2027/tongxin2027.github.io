@@ -169,6 +169,10 @@ a { color: inherit; }
   opacity: 0;
   transform: scale(1.006);
   pointer-events: none;
+  background-color: #000;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
   transition: opacity .42s ease, transform .65s cubic-bezier(.2,.8,.2,1);
   will-change: opacity, transform;
 }
@@ -571,14 +575,12 @@ body[data-view="home"] .hint { display: none; }
   transition: opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1);
   will-change: opacity, transform;
 }
-.field--topo { background-image: url("../textures/topo.webp"); }
-.field--halftone { background-image: url("../textures/halftone.webp"); background-size: min(1200px, 100vw) auto; }
-.field--concentric { background-image: url("../textures/concentric.webp"); background-size: min(1080px, 92vw) auto; }
-.home[data-field="sculpt"] .field--topo { opacity: .92; }
-.home[data-field="illustration"] .field--halftone { opacity: .6; }
-.home[data-field="visual"] .field--concentric { opacity: .7; }
-.home[data-field="graphic"] .field--halftone { opacity: .6; }
-.home[data-field="motion"] .field--concentric { opacity: .7; }
+/* Textures start after the document has booted, and only the active field is fetched. */
+.home.textures-on[data-field="sculpt"] .field--topo { opacity: .92; background-image: url("../textures/topo.webp"); }
+.home.textures-on[data-field="illustration"] .field--halftone,
+.home.textures-on[data-field="graphic"] .field--halftone { opacity: .6; background-image: url("../textures/halftone.webp"); background-size: min(1200px, 100vw) auto; }
+.home.textures-on[data-field="visual"] .field--concentric,
+.home.textures-on[data-field="motion"] .field--concentric { opacity: .7; background-image: url("../textures/concentric.webp"); background-size: min(1080px, 92vw) auto; }
 
 .home[data-field="sculpt"] { background: #e9e8e3; }
 .home[data-field="illustration"] { background: #e9e8e3; }
@@ -1106,8 +1108,8 @@ body.has-overlay .moon-eye { opacity: 0; }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body[data-view=home] .home,
-  body[data-view=home] .home * { cursor: none !important; }
+  body[data-view=home].cursor-on .home,
+  body[data-view=home].cursor-on .home * { cursor: none !important; }
 }
 @media (hover: none), (pointer: coarse) {
   .moon-eye { display: none !important; }
