@@ -128,10 +128,10 @@
   };
 
   const RESUMES = {
-    character: { preview: "assets/resume/resume-character.webp?v=20261231m", pdf: "assets/resume/resume-character.pdf?v=20261231m" },
-    lighting: { preview: "assets/resume/resume-lighting.webp?v=20261231m", pdf: "assets/resume/resume-lighting.pdf?v=20261231m" },
-    interactive: { preview: "assets/resume/resume-interactive.webp?v=20261231m", pdf: "assets/resume/resume-interactive.pdf?v=20261231m" },
-    art: { preview: "assets/resume/resume-art.webp?v=20261231m", pdf: "assets/resume/resume-art.pdf?v=20261231m" }
+    character: { preview: "assets/resume/resume-character.webp?v=20261231n", pdf: "assets/resume/resume-character.pdf?v=20261231n" },
+    lighting: { preview: "assets/resume/resume-lighting.webp?v=20261231n", pdf: "assets/resume/resume-lighting.pdf?v=20261231n" },
+    interactive: { preview: "assets/resume/resume-interactive.webp?v=20261231n", pdf: "assets/resume/resume-interactive.pdf?v=20261231n" },
+    art: { preview: "assets/resume/resume-art.webp?v=20261231n", pdf: "assets/resume/resume-art.pdf?v=20261231n" }
   };
 
   const VIDEOS = {
@@ -166,6 +166,7 @@
   const introWord = $("#introWord");
   const introSub = $("#introSub");
   const introMoon = $("#introMoon");
+  const introMoonInitialSrc = introMoon.getAttribute("src");
   const introSkip = $("#introSkip");
   const layersEl = $("#layers");
   const thumbsEl = $("#thumbs");
@@ -210,8 +211,8 @@
   const PRELOAD = [
     "assets/home/sculpt.webp",
     ...Array.from({ length: 7 }, (_, i) => `assets/home/moon-phase-${pad(i + 1)}.webp`),
-    "assets/home/intro-tlp03.webp"
   ];
+  const moonReady = new Set();
 
   let current = 0;
   let currentField = "sculpt";
@@ -235,8 +236,8 @@
   let playerImagesReady = false;
   let homeReady = false;
 
-  function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp?v=20261231l`; }
-  function thumbSrc(i) { return `assets/thumbs/${pad(i + 1)}.webp?v=20261231l`; }
+  function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp?v=20261231n`; }
+  function thumbSrc(i) { return `assets/thumbs/${pad(i + 1)}.webp?v=20261231n`; }
 
   /* ---------------- preload ---------------- */
   function boot() {
@@ -258,7 +259,10 @@
       updateLoader();
       if (loaded === PRELOAD.length) boot();
     };
-    img.onload = finish;
+    img.onload = () => {
+      if (src.indexOf("assets/home/moon-phase-") === 0) moonReady.add(src);
+      finish();
+    };
     img.onerror = finish;
     window.setTimeout(finish, 3500);
     img.src = src;
@@ -430,6 +434,17 @@
       }
       return;
     }
+    if (hero && hero.dataset.decoding) return;
+    if (hero && hero.decode && hero.dataset.decoded !== "1") {
+      const finishDecode = () => {
+        delete hero.dataset.decoding;
+        hero.dataset.decoded = "1";
+        maybePlayIntro();
+      };
+      hero.dataset.decoding = "1";
+      hero.decode().then(finishDecode, finishDecode);
+      return;
+    }
 
     let phaseIndex = 3;
     let finished = false;
@@ -438,12 +453,15 @@
     introWord.textContent = "TONGXIN";
     introWord.classList.remove("is-long", "is-on");
     introSub.textContent = "VISUAL ARCHIVE / 2027";
-    introMoon.src = "assets/home/moon-phase-04.webp";
+    introMoon.src = introMoonInitialSrc;
     document.body.classList.add("has-overlay");
 
     introPhaseTimer = window.setInterval(() => {
       phaseIndex = (phaseIndex + 1) % 7;
-      introMoon.src = `assets/home/moon-phase-${pad(phaseIndex + 1)}.webp`;
+      const nextMoon = `assets/home/moon-phase-${pad(phaseIndex + 1)}.webp`;
+      if (moonReady.has(nextMoon) || introMoon.getAttribute("src") === nextMoon) {
+        introMoon.src = nextMoon;
+      }
     }, 240);
 
     window.setTimeout(() => intro.classList.add("is-whitefade"), 280);
