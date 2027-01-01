@@ -47,7 +47,7 @@
       kicker: "SPECIMEN / ZBRUSH",
       title: "HEART / SKULL",
       body: "心形外轮廓、骷髅与坐像。6 个分件，DynaMesh，保留高模细节。",
-      desc: "心形高模与骷髅坐像；ZBrush 15.475 MP，6 个分件，从线稿到高模保留同一套比例。",
+      desc: "从线稿到高模，心形、骷髅与坐像保留同一套比例；ZBrush 15.475 MP，6 个分件。",
       metrics: [
         { n: "15.475", u: "MP", s: "HEART" },
         { n: "06", u: "SUBTOOLS", s: "DYNEMESH" },
@@ -122,8 +122,8 @@
       fieldMetric: "3 FILMS / 2'14'' REEL / 4K60",
       kicker: "SELECTED / MOTION",
       title: "MOTION STUDIES",
-      body: "2'14'' 作品集演示、20s 月相带与 2.8s 玻璃簇；Blender 渲染与 After Effects 合成。",
-      desc: "作品集演示视频、月相带与玻璃簇；动态影像、渲染与 4K 合成。",
+      body: "2'14'' 作品集演示、20s 月相带与 2.8s 细胞分裂；Blender 渲染与 After Effects 合成。",
+      desc: "作品集演示视频、月相带与细胞分裂；动态影像、渲染与 4K 合成。",
       metrics: [
         { n: "03", u: "FILMS", s: "MOTION" },
         { n: "2'14''", u: "REEL", s: "SELECTED" },
@@ -162,8 +162,8 @@
     },
     cluster: {
       eyebrow: "BLENDER / STUDY 02",
-      title: "GLASS CLUSTER",
-      sub: "玻璃球 / 蓝色核心 / 1080p",
+      title: "CELL DIVISION",
+      sub: "细胞分裂 / 蓝色核心 / 1080p",
       meta: "2.8 s / 1080p / 30 fps",
       source: "assets/video/source/cluster-source.mp4",
       poster: "assets/slides/08.webp?v=20261231b"
