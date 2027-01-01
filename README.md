@@ -111,7 +111,7 @@ Notes: the current folder is about 80 MB because it includes the source videos a
 - `assets/originals/` — original artwork images extracted from the 19-page PPT, used by the gallery (page 1–19; excludes signatures/barcodes)
 - `assets/original-thumbs/` — 360px WebP thumbnails for the original-artwork gallery strip; the selected image still opens at full resolution
 - `assets/thumbs/` — 480px WebP thumbnails for the 19-sheet filmstrip and index
-- `assets/resume/` — the four rewritten one-page resumes, as both PNG previews and PDFs (角色建模 / 灯光渲染 / 实时交互 / 美术)
+- `assets/resume/` — the four one-page resumes (角色建模 / 灯光渲染 / 实时交互 / 美术), with optimized WebP previews, PDFs and Word sources documented in the desktop `简历` folder. Software names use Adobe Photoshop, Substance 3D Painter, Figma, Autodesk Maya and Clip Studio Paint.
 - `assets/textures/` — topographic, halftone and concentric field textures
 - `assets/video/source/` — the three original source videos (reel 1080p / moon 4K / cluster 1080p); the video modal plays these and exposes a `SOURCE FILE ↗` link
 - `.nojekyll` — included so GitHub Pages serves the folder as pure static files

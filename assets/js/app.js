@@ -128,10 +128,10 @@
   };
 
   const RESUMES = {
-    character: { preview: "assets/resume/resume-character.png?v=20261231c", pdf: "assets/resume/resume-character.pdf?v=20261231c" },
-    lighting: { preview: "assets/resume/resume-lighting.png?v=20261231c", pdf: "assets/resume/resume-lighting.pdf?v=20261231c" },
-    interactive: { preview: "assets/resume/resume-interactive.png?v=20261231c", pdf: "assets/resume/resume-interactive.pdf?v=20261231c" },
-    art: { preview: "assets/resume/resume-art.png?v=20261231c", pdf: "assets/resume/resume-art.pdf?v=20261231c" }
+    character: { preview: "assets/resume/resume-character.webp?v=20261231m", pdf: "assets/resume/resume-character.pdf?v=20261231m" },
+    lighting: { preview: "assets/resume/resume-lighting.webp?v=20261231m", pdf: "assets/resume/resume-lighting.pdf?v=20261231m" },
+    interactive: { preview: "assets/resume/resume-interactive.webp?v=20261231m", pdf: "assets/resume/resume-interactive.pdf?v=20261231m" },
+    art: { preview: "assets/resume/resume-art.webp?v=20261231m", pdf: "assets/resume/resume-art.pdf?v=20261231m" }
   };
 
   const VIDEOS = {
