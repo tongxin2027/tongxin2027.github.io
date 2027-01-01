@@ -7,6 +7,15 @@
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
+  // Seven moon phases are embedded in the document once and shared by the intro and the cursor.
+  const MOON_PHASE_DATA = (Array.isArray(window.__MOON_PHASE_DATA) && window.__MOON_PHASE_DATA.length === 7)
+    ? window.__MOON_PHASE_DATA
+    : Array.from({ length: 7 }, (_, i) => `assets/home/moon-phase-${pad(i + 1)}.webp`);
+  $$(".moon-eye__moon-img").forEach((img) => {
+    const index = Number(img.dataset.phase);
+    if (MOON_PHASE_DATA[index]) img.src = MOON_PHASE_DATA[index];
+  });
+
   const SLIDES = [
     { title: "COVER",                 sub: "VISUAL ARCHIVE / 2027" },
     { title: "PROFILE",               sub: "ABOUT / INDEX" },
@@ -166,7 +175,8 @@
   const introWord = $("#introWord");
   const introSub = $("#introSub");
   const introMoon = $("#introMoon");
-  const introMoonInitialSrc = introMoon.getAttribute("src");
+  const introMoonInitialSrc = MOON_PHASE_DATA[3];
+  introMoon.src = introMoonInitialSrc;
   const introSkip = $("#introSkip");
   const layersEl = $("#layers");
   const thumbsEl = $("#thumbs");
@@ -211,7 +221,6 @@
   const PRELOAD = [
     "assets/home/sculpt.webp",
   ];
-  const moonReady = new Set();
   const resumePreloads = new Map();
 
   let current = 0;
@@ -237,6 +246,7 @@
   let homeReady = false;
   let launchPrefetchStarted = false;
   let resumeWarmStarted = false;
+  let homeTexturesOn = false;
 
   function slideSrc(i) { return `assets/slides/${pad(i + 1)}.webp?v=20261231n`; }
   function thumbSrc(i) { return `assets/thumbs/${pad(i + 1)}.webp?v=20261231n`; }
@@ -261,12 +271,10 @@
       updateLoader();
       if (loaded === PRELOAD.length) boot();
     };
-    img.onload = () => {
-      if (src.indexOf("assets/home/moon-phase-") === 0) moonReady.add(src);
-      finish();
-    };
+    img.onload = finish;
     img.onerror = finish;
     window.setTimeout(finish, 3500);
+    img.fetchPriority = "low";
     img.src = src;
   });
 
@@ -315,7 +323,6 @@
     });
     if (enterBtn) {
       const warmEnter = () => {
-        ensureSlideImage(0);
         ensureSlideImage(FIELDS[currentField].page);
       };
       enterBtn.addEventListener("pointerenter", warmEnter, { passive: true });
@@ -341,11 +348,13 @@
 
   function preloadResumePreview(key) {
     const src = RESUMES[key];
-    if (!src || resumePreloads.has(key)) return;
+    if (!src) return null;
+    if (resumePreloads.has(key)) return resumePreloads.get(key);
     const img = new Image();
     img.decoding = "async";
     img.src = src.preview;
     resumePreloads.set(key, img);
+    return img;
   }
 
   function warmOtherResumes(activeKey) {
@@ -362,26 +371,40 @@
     const params = new URLSearchParams(window.location.search);
     if (params.has("video") || params.has("image") || params.has("resume") || params.has("index") || currentView() !== "home") return;
     if (!resumeOverlay.hidden || !videoOverlay.hidden || !imageOverlay.hidden || !indexOverlay.hidden) return;
-    preloadResumePreview("character");
-    ensureSlideImage(0);
-    ensureSlideImage(FIELDS[currentField].page);
+    const resumeImg = preloadResumePreview("character");
+    const slideImg = ensureSlideImage(FIELDS[currentField].page);
+    whenImagesReady([resumeImg, slideImg], () => window.setTimeout(enableHomeTextures, 120));
   }
 
-  function preloadIntroMoons() {
-    const srcs = [1, 2, 3, 5, 6, 7].map((n) => `assets/home/moon-phase-${pad(n)}.webp`);
-    let index = 0;
-    const next = () => {
-      if (index >= srcs.length) return;
-      const src = srcs[index++];
-      const img = new Image();
-      img.onload = () => {
-        moonReady.add(src);
-        window.setTimeout(next, 100);
-      };
-      img.onerror = () => window.setTimeout(next, 100);
-      img.src = src;
+  function whenImagesReady(images, callback) {
+    const list = images.filter(Boolean);
+    let remaining = list.length;
+    if (!remaining) { callback(); return; }
+    let called = false;
+    const done = () => {
+      if (called) return;
+      called = true;
+      callback();
     };
-    next();
+    list.forEach((img) => {
+      if (img.complete) {
+        remaining -= 1;
+        if (remaining === 0) done();
+        return;
+      }
+      const one = () => {
+        remaining -= 1;
+        if (remaining === 0) done();
+      };
+      img.addEventListener("load", one, { once: true });
+      img.addEventListener("error", one, { once: true });
+    });
+  }
+
+  function enableHomeTextures() {
+    if (homeTexturesOn || currentView() !== "home") return;
+    homeTexturesOn = true;
+    home.classList.add("textures-on");
   }
 
   function initDeck() {
@@ -482,7 +505,10 @@
   /* ---------------- motion intro ---------------- */
   function maybePlayIntro() {
     const params = new URLSearchParams(window.location.search);
-    if (currentView() !== "home" || params.has("video") || params.has("index") || params.has("resume") || params.has("image") || params.get("intro") === "0" || reduceMotion) return;
+    if (currentView() !== "home" || params.has("video") || params.has("index") || params.has("resume") || params.has("image") || params.get("intro") === "0" || reduceMotion) {
+      if (currentView() === "home") window.setTimeout(enableHomeTextures, 600);
+      return;
+    }
     if (introTimer || !intro.hidden) return;
 
     const hero = document.querySelector(".intro-light-hero img");
@@ -517,14 +543,10 @@
     introSub.textContent = "VISUAL ARCHIVE / 2027";
     introMoon.src = introMoonInitialSrc;
     document.body.classList.add("has-overlay");
-    window.setTimeout(preloadIntroMoons, 350);
 
     introPhaseTimer = window.setInterval(() => {
       phaseIndex = (phaseIndex + 1) % 7;
-      const nextMoon = `assets/home/moon-phase-${pad(phaseIndex + 1)}.webp`;
-      if (moonReady.has(nextMoon) || introMoon.getAttribute("src") === nextMoon) {
-        introMoon.src = nextMoon;
-      }
+      introMoon.src = MOON_PHASE_DATA[phaseIndex];
     }, 240);
 
     window.setTimeout(() => intro.classList.add("is-whitefade"), 280);
@@ -545,6 +567,7 @@
       introPhaseTimer = null;
       intro.classList.add("is-leaving");
       document.body.classList.remove("has-overlay");
+      enableHomeTextures();
       window.setTimeout(() => intro.setAttribute("hidden", ""), 600);
     }
 
@@ -555,6 +578,7 @@
     if (intro.hidden) return;
     intro.classList.add("is-leaving");
     document.body.classList.remove("has-overlay");
+    enableHomeTextures();
     window.clearTimeout(introTimer);
     window.clearTimeout(introEndTimer);
     window.clearInterval(introPhaseTimer);
@@ -582,7 +606,6 @@
     moonEye.classList.remove("is-on", "is-hovering", "is-blinking");
     document.body.classList.remove("cursor-on");
     if (view === "home") {
-      home.classList.add("textures-on");
       window.scrollTo({ top: 0, behavior: "instant" });
     } else {
       hydratePlayerImages();
@@ -657,15 +680,17 @@
     closeIndex();
     setView("home");
     writeRoute("home");
+    enableHomeTextures();
   }
 
   /* ---------------- player ---------------- */
   function ensureSlideImage(index) {
     const layer = layersEl.children[index];
-    if (!layer) return;
+    if (!layer) return null;
     const img = layer.querySelector("img");
     if (!layer.style.backgroundImage) layer.style.backgroundImage = `url("${thumbSrc(index)}")`;
     if (img && img.dataset.src && !img.hasAttribute("src")) img.src = img.dataset.src;
+    return img;
   }
 
   function paint() {
